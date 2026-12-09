@@ -1,14 +1,20 @@
 <!DOCTYPE html>
 <html lang="ja" data-theme="girl">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="つもり貯金">
-</head>    
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>つもり貯金 - がまん貯金箱</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>つもり貯金</title>
+
+    <!-- PWA・ホーム画面アイコン＆全画面表示設定 -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon.png">
+    <link rel="shortcut icon" type="image/png" href="./icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="つもり貯金">
+    <meta name="theme-color" content="#0f172a" id="theme-color-meta">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Zen Maru Gothic & Inter -->
@@ -107,10 +113,20 @@
         .app-shell {
             background-color: var(--bg-app);
             border-color: var(--border-card);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+            padding-bottom: env(safe-area-inset-bottom);
         }
         .app-header {
             background-color: var(--bg-header);
             border-color: var(--border-main);
+            padding-top: calc(0.875rem + env(safe-area-inset-top));
+        }
+        .safe-onboarding-inner {
+            padding-top: calc(1.75rem + env(safe-area-inset-top));
+            padding-bottom: calc(1.75rem + env(safe-area-inset-bottom));
+            padding-left: calc(1.25rem + env(safe-area-inset-left));
+            padding-right: calc(1.25rem + env(safe-area-inset-right));
         }
         .themed-card {
             background-color: var(--bg-card);
@@ -270,7 +286,7 @@
          初回オンボーディング画面（未設定時のみ表示）
     ========================================================= -->
     <div id="onboarding-screen" class="hidden fixed inset-0 z-50 overflow-y-auto bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 text-white flex justify-center">
-        <div class="w-full max-w-[440px] min-h-screen px-5 py-7 flex flex-col justify-between">
+        <div class="safe-onboarding-inner w-full max-w-[440px] min-h-screen flex flex-col justify-between">
             <div>
                 <div class="text-center mb-6">
                     <span class="inline-block text-xs font-bold bg-white/15 border border-white/20 px-3 py-1 rounded-full mb-2">
@@ -883,6 +899,10 @@
                     <p class="font-extrabold themed-text-main mb-1">💡 親子で楽しく金銭教育を</p>
                     <p>「おてつだいボーナス」や「ほしいものを決めてコツコツ貯める」体験を通じて、計画的なお金の使い方を学べます。</p>
                 </div>
+                <div class="p-3 rounded-2xl themed-input">
+                    <p class="font-extrabold themed-text-main mb-1">📲 ホーム画面に追加してアプリのように使えます</p>
+                    <p>Safari（iPhone）やChrome（Android）のメニューから「ホーム画面に追加」を選ぶと、専用アイコン付きの全画面アプリとして快適に遊べます。</p>
+                </div>
             </div>
             <button type="button" data-action="close-modals" class="themed-btn-primary w-full mt-4 py-3 rounded-2xl font-extrabold text-sm">
                 とじる
@@ -1430,7 +1450,36 @@
             // =========================================================
             // 7. アプリ初期化メイン関数
             // =========================================================
+            function injectDynamicManifest() {
+                try {
+                    if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+                    const iconAbsUrl = new URL('./icon.png', window.location.href).href;
+                    const startAbsUrl = new URL('./', window.location.href).href;
+                    const manifestObj = {
+                        name: 'つもり貯金 - がまん貯金箱',
+                        short_name: 'つもり貯金',
+                        start_url: startAbsUrl,
+                        display: 'standalone',
+                        background_color: '#0f172a',
+                        theme_color: '#0f172a',
+                        icons: [
+                            { src: iconAbsUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+                            { src: iconAbsUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                        ]
+                    };
+                    const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                    const manifestUrl = URL.createObjectURL(blob);
+                    const link = document.createElement('link');
+                    link.rel = 'manifest';
+                    link.href = manifestUrl;
+                    document.head.appendChild(link);
+                } catch (e) {
+                    // プレビュー環境やBlob制限環境では安全にスキップ
+                }
+            }
+
             function init() {
+                injectDynamicManifest();
                 let state = loadState();
                 let isEditMode = false;
                 let editingPresetId = null;
@@ -1756,6 +1805,10 @@
                 // =========================================================
                 function applyThemeAndHeader() {
                     document.documentElement.setAttribute('data-theme', state.gender);
+                    const themeColorMeta = document.getElementById('theme-color-meta');
+                    if (themeColorMeta) {
+                        themeColorMeta.setAttribute('content', state.gender === 'boy' ? '#0f172a' : '#fff5f7');
+                    }
                     const namePrefix = state.nickname ? `${state.nickname}・` : '';
                     if (state.gender === 'boy') {
                         headerEmblem.textContent = '⚔️';
