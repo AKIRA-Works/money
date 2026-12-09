@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="girl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>つもり貯金 - がまん貯金箱</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Zen Maru Gothic & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           テーマ別 CSS変数（girl: シンデレラ / boy: 勇者）
+        ========================================= */
+        :root, [data-theme="girl"] {
+            --bg-outer: #FCEEF5;
+            --bg-app: #FFFBFD;
+            --bg-header: rgba(255, 251, 253, 0.95);
+            --bg-card: #FFFFFF;
+            --bg-card-hero: linear-gradient(135deg, #FFF0F6 0%, #FFFFFF 55%, #EFF6FF 100%);
+            --bg-input: #FFF5F8;
+            --bg-track: #FCE7F3;
+
+            --border-main: #FBCFE8;
+            --border-strong: #F472B6;
+            --border-card: rgba(251, 207, 232, 0.9);
+
+            --text-main: #3F2E3E;
+            --text-sub: #7C6378;
+            --text-muted: #9E829A;
+
+            --accent-1: #FB7185;
+            --accent-2: #60A5FA;
+            --accent-3: #F59E0B;
+
+            --btn-primary-bg: linear-gradient(135deg, #FB7185 0%, #F472B6 100%);
+            --btn-primary-shadow: rgba(251, 113, 133, 0.35);
+            --exp-bar-bg: linear-gradient(90deg, #F472B6 0%, #60A5FA 100%);
+            --goal-bar-bg: linear-gradient(90deg, #FB7185 0%, #FBBF24 55%, #60A5FA 100%);
+            --badge-pill-bg: #FFF1F2;
+            --badge-pill-text: #E11D48;
+            --card-radius: 26px;
+            --shadow-card: 0 6px 20px rgba(244, 114, 182, 0.10);
+        }
+
+        [data-theme="boy"] {
+            --bg-outer: #090F1D;
+            --bg-app: #0F172A;
+            --bg-header: rgba(15, 23, 42, 0.95);
+            --bg-card: #1E293B;
+            --bg-card-hero: linear-gradient(135deg, #1E293B 0%, #0F172A 55%, #172554 100%);
+            --bg-input: #0F172A;
+            --bg-track: #334155;
+
+            --border-main: #334155;
+            --border-strong: #38BDF8;
+            --border-card: rgba(56, 189, 248, 0.32);
+
+            --text-main: #F8FAFC;
+            --text-sub: #CBD5E1;
+            --text-muted: #94A3B8;
+
+            --accent-1: #38BDF8;
+            --accent-2: #34D399;
+            --accent-3: #FBBF24;
+
+            --btn-primary-bg: linear-gradient(135deg, #0284C7 0%, #2563EB 100%);
+            --btn-primary-shadow: rgba(56, 189, 248, 0.35);
+            --exp-bar-bg: linear-gradient(90deg, #38BDF8 0%, #34D399 100%);
+            --goal-bar-bg: linear-gradient(90deg, #38BDF8 0%, #34D399 50%, #FBBF24 100%);
+            --badge-pill-bg: rgba(56, 189, 248, 0.18);
+            --badge-pill-text: #38BDF8;
+            --card-radius: 18px;
+            --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.38);
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        button {
+            touch-action: manipulation;
+            cursor: pointer;
+        }
+
+        body {
+            background-color: var(--bg-outer);
+            color: var(--text-main);
+            font-family: 'Zen Maru Gothic', 'Inter', sans-serif;
+            overscroll-behavior-y: none;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .font-num {
+            font-family: 'Inter', 'Zen Maru Gothic', sans-serif;
+        }
+
+        /* テーマ適用ユーティリティ */
+        .app-shell {
+            background-color: var(--bg-app);
+            border-color: var(--border-card);
+        }
+        .app-header {
+            background-color: var(--bg-header);
+            border-color: var(--border-main);
+        }
+        .themed-card {
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--border-card);
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow-card);
+        }
+        .themed-hero-card {
+            background: var(--bg-card-hero);
+            border: 1.5px solid var(--border-card);
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow-card);
+        }
+        .themed-input {
+            background-color: var(--bg-input);
+            border: 1.5px solid var(--border-main);
+            color: var(--text-main);
+        }
+        .themed-input:focus {
+            border-color: var(--border-strong);
+            outline: none;
+        }
+        .themed-btn-primary {
+            background: var(--btn-primary-bg);
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px var(--btn-primary-shadow);
+        }
+        .themed-text-main { color: var(--text-main); }
+        .themed-text-sub { color: var(--text-sub); }
+        .themed-text-muted { color: var(--text-muted); }
+        .themed-accent-1 { color: var(--accent-1); }
+        .themed-accent-3 { color: var(--accent-3); }
+        .themed-track { background-color: var(--bg-track); }
+        .themed-exp-bar { background: var(--exp-bar-bg); }
+        .themed-goal-bar { background: var(--goal-bar-bg); }
+        .themed-pill {
+            background-color: var(--badge-pill-bg);
+            color: var(--badge-pill-text);
+        }
+        .themed-modal {
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--border-card);
+            color: var(--text-main);
+        }
+
+        /* ふりがな（ルビ）ON/OFF */
+        ruby { ruby-align: center; }
+        rt {
+            font-size: 0.56em;
+            font-weight: 700;
+            color: inherit;
+            opacity: 0.85;
+            user-select: none;
+        }
+        body.ruby-off rt { display: none; }
+
+        /* アニメーション */
+        @keyframes popUpFade {
+            0% { opacity: 0; transform: translate(-50%, 16px) scale(0.85); }
+            20% { opacity: 1; transform: translate(-50%, 0px) scale(1.06); }
+            35% { transform: translate(-50%, -2px) scale(1); }
+            80% { opacity: 1; transform: translate(-50%, -14px) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -28px) scale(0.95); }
+        }
+        .animate-charin {
+            animation: popUpFade 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes badgeSlideIn {
+            0% { opacity: 0; transform: translate(-50%, -20px) scale(0.9); }
+            15% { opacity: 1; transform: translate(-50%, 0) scale(1.03); }
+            85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -16px) scale(0.95); }
+        }
+        .animate-badge-toast {
+            animation: badgeSlideIn 2.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes numBump {
+            0%, 100% { transform: scale(1); }
+            40% { transform: scale(1.1); }
+        }
+        .animate-bump {
+            animation: numBump 0.32s ease-out;
+        }
+
+        @keyframes charJump {
+            0%, 100% { transform: translateY(0) scale(1); }
+            35% { transform: translateY(-12px) scale(1.07, 0.95); }
+            65% { transform: translateY(0) scale(0.96, 1.04); }
+        }
+        .animate-char-jump {
+            animation: charJump 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes charFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .char-idle {
+            animation: charFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow {
+            transform-origin: 60px 64px;
+            animation: spinSlow 14s linear infinite;
+        }
+        .spin-reverse {
+            transform-origin: 60px 64px;
+            animation: spinSlow 18s linear infinite reverse;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.65; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.04); }
+        }
+        .pulse-glow {
+            transform-origin: 60px 64px;
+            animation: pulseGlow 2.8s ease-in-out infinite;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal {
+            animation: modalIn 0.2s ease-out forwards;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 80;
+        }
+        #toast-container {
+            pointer-events: none;
+            z-index: 70;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center antialiased ruby-on">
+
+    <!-- 紙吹雪キャンバス（タップを絶対に邪魔しない） -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- チャリン＆レベルアップ＆バッジトースト（タップを絶対に邪魔しない） -->
+    <div id="toast-container" class="fixed top-20 left-1/2 w-full max-w-[440px] -translate-x-1/2"></div>
+
+    <!-- =========================================================
+         初回オンボーディング画面（未設定時のみ表示）
+    ========================================================= -->
+    <div id="onboarding-screen" class="hidden fixed inset-0 z-50 overflow-y-auto bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 text-white flex justify-center">
+        <div class="w-full max-w-[440px] min-h-screen px-5 py-7 flex flex-col justify-between">
+            <div>
+                <div class="text-center mb-6">
+                    <span class="inline-block text-xs font-bold bg-white/15 border border-white/20 px-3 py-1 rounded-full mb-2">
+                        ✨ つもり<ruby>貯金<rt>ちょきん</rt></ruby>アプリへようこそ！
+                    </span>
+                    <h1 class="text-2xl font-extrabold tracking-tight leading-snug">
+                        キミのコースを<ruby>選<rt>えら</rt></ruby>ぼう！
+                    </h1>
+                    <p class="text-xs text-slate-300 mt-1.5 font-medium">
+                        あとから<ruby>設定<rt>せってい</rt></ruby>でいつでもかえられるよ
+                    </p>
+                </div>
+
+                <!-- 1. 性別（コース）選択 -->
+                <div class="mb-5">
+                    <p class="text-xs font-bold text-slate-300 mb-2.5">1. どっちのコースにする？</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <!-- 男の子：勇者コース -->
+                        <button type="button" id="ob-gender-boy" data-action="ob-gender" data-value="boy"
+                            class="ob-gender-card relative rounded-3xl p-4 text-center border-2 border-slate-700 bg-slate-800/80 transition-all active:scale-95 flex flex-col items-center">
+                            <span class="ob-check hidden absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-sky-400 text-slate-950 font-black text-xs flex items-center justify-center">✓</span>
+                            <div class="w-20 h-20 mb-2 flex items-center justify-center pointer-events-none">
+                                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow">
+                                    <circle cx="60" cy="60" r="48" fill="#1E3A8A" opacity="0.5"/>
+                                    <path d="M35 88 L42 62 L78 62 L85 88 Z" fill="#2563EB"/>
+                                    <circle cx="60" cy="46" r="20" fill="#FDE68A"/>
+                                    <path d="M39 43 Q46 22 62 24 Q78 24 81 43 Q72 34 60 35 Q48 34 39 43 Z" fill="#1E293B"/>
+                                    <rect x="40" y="34" width="40" height="6" rx="3" fill="#EF4444"/>
+                                    <circle cx="53" cy="48" r="2.8" fill="#0F172A"/>
+                                    <circle cx="67" cy="48" r="2.8" fill="#0F172A"/>
+                                    <path d="M55 56 Q60 60 65 56" fill="none" stroke="#92400E" stroke-width="2.2" stroke-linecap="round"/>
+                                    <rect x="86" y="34" width="6" height="44" rx="2" fill="#E2E8F0"/>
+                                    <rect x="81" y="64" width="16" height="5" rx="2" fill="#FBBF24"/>
+                                </svg>
+                            </div>
+                            <span class="text-sm font-extrabold text-sky-300 pointer-events-none">⚔️ <ruby>男<rt>おとこ</rt></ruby>の子</span>
+                            <span class="text-[11px] font-bold text-slate-300 mt-0.5 pointer-events-none"><ruby>勇者<rt>ゆうしゃ</rt></ruby>コース・クール</span>
+                        </button>
+
+                        <!-- 女の子：シンデレラコース -->
+                        <button type="button" id="ob-gender-girl" data-action="ob-gender" data-value="girl"
+                            class="ob-gender-card relative rounded-3xl p-4 text-center border-2 border-slate-700 bg-pink-950/50 transition-all active:scale-95 flex flex-col items-center">
+                            <span class="ob-check hidden absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-pink-400 text-white font-black text-xs flex items-center justify-center">✓</span>
+                            <div class="w-20 h-20 mb-2 flex items-center justify-center pointer-events-none">
+                                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow">
+                                    <circle cx="60" cy="60" r="48" fill="#F472B6" opacity="0.28"/>
+                                    <path d="M32 95 Q60 105 88 95 L74 62 L46 62 Z" fill="#60A5FA"/>
+                                    <path d="M44 62 Q60 72 76 62 L82 88 Q60 95 38 88 Z" fill="#93C5FD" opacity="0.7"/>
+                                    <circle cx="60" cy="46" r="19" fill="#FFEDD5"/>
+                                    <path d="M40 44 Q43 22 60 22 Q77 22 80 44 Q71 33 60 35 Q49 33 40 44 Z" fill="#FBBF24"/>
+                                    <circle cx="60" cy="21" r="7" fill="#F59E0B"/>
+                                    <path d="M49 25 Q60 17 71 25" fill="none" stroke="#60A5FA" stroke-width="3.5" stroke-linecap="round"/>
+                                    <circle cx="53" cy="48" r="2.6" fill="#4C1D95"/>
+                                    <circle cx="67" cy="48" r="2.6" fill="#4C1D95"/>
+                                    <ellipse cx="47" cy="52" rx="3.5" ry="2" fill="#FB7185" opacity="0.5"/>
+                                    <ellipse cx="73" cy="52" rx="3.5" ry="2" fill="#FB7185" opacity="0.5"/>
+                                    <path d="M56 55 Q60 59 64 55" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="text-sm font-extrabold text-pink-300 pointer-events-none">👑 <ruby>女<rt>おんな</rt></ruby>の子</span>
+                            <span class="text-[11px] font-bold text-pink-200/80 mt-0.5 pointer-events-none">シンデレラ・カワイイ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. 学年選択 -->
+                <div class="mb-5">
+                    <p class="text-xs font-bold text-slate-300 mb-2.5">2. <ruby>学年<rt>がくねん</rt></ruby>をえらんでね</p>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button type="button" data-action="ob-grade" data-grade="4" class="ob-grade-btn py-3.5 rounded-2xl border-2 border-slate-700 bg-slate-800/70 font-extrabold text-sm transition-all active:scale-95">
+                            小学4年生
+                        </button>
+                        <button type="button" data-action="ob-grade" data-grade="5" class="ob-grade-btn py-3.5 rounded-2xl border-2 border-slate-700 bg-slate-800/70 font-extrabold text-sm transition-all active:scale-95">
+                            小学5年生
+                        </button>
+                        <button type="button" data-action="ob-grade" data-grade="6" class="ob-grade-btn py-3.5 rounded-2xl border-2 border-slate-700 bg-slate-800/70 font-extrabold text-sm transition-all active:scale-95">
+                            小学6年生
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. ニックネーム（任意） -->
+                <div class="mb-6">
+                    <label for="ob-nickname" class="block text-xs font-bold text-slate-300 mb-2">
+                        3. ニックネーム（いれなくてもOK！）
+                    </label>
+                    <input id="ob-nickname" type="text" maxlength="12" placeholder="例：ゆうき / ひかり"
+                        class="w-full rounded-2xl bg-slate-800/90 border-2 border-slate-700 focus:border-amber-400 px-4 py-3 text-sm font-bold text-white placeholder-slate-500 outline-none">
+                </div>
+            </div>
+
+            <!-- スタートボタン -->
+            <div class="pt-2">
+                <p id="ob-error" class="hidden text-center text-xs font-bold text-amber-300 mb-2">
+                    コースと<ruby>学年<rt>がくねん</rt></ruby>をえらんでね！
+                </p>
+                <button id="ob-start-btn" type="button" data-action="ob-start"
+                    class="w-full py-4 rounded-2xl font-extrabold text-base bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 text-white shadow-lg shadow-orange-500/30 active:scale-[0.98] transition-all">
+                    スタート！ 🚀
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         メインアプリ本体コンテナ
+    ========================================================= -->
+    <div id="main-app" class="app-shell w-full max-w-[440px] min-h-screen sm:my-4 sm:min-h-[calc(100vh-2rem)] sm:rounded-[34px] sm:shadow-2xl sm:border flex flex-col overflow-hidden relative">
+
+        <!-- ヘッダー -->
+        <header class="app-header px-4 pt-3.5 pb-3 flex items-center justify-between gap-2 backdrop-blur-md sticky top-0 z-20 border-b">
+            <div class="flex items-center gap-2 min-w-0">
+                <span id="header-emblem" class="w-9 h-9 rounded-2xl flex items-center justify-center text-lg shadow-sm shrink-0 themed-btn-primary">
+                    👑
+                </span>
+                <div class="min-w-0">
+                    <h1 class="text-sm font-extrabold themed-text-main leading-tight truncate">
+                        つもり<ruby>貯金<rt>ちょきん</rt></ruby>
+                    </h1>
+                    <p id="header-subtitle" class="text-[10px] font-bold themed-accent-1 leading-tight truncate">
+                        シンデレラコース
+                    </p>
+                </div>
+            </div>
+
+            <!-- ヘッダー操作：ふりがな・音・設定 -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="toggle-ruby-btn" type="button" data-action="toggle-ruby" aria-label="ふりがな切り替え"
+                    class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl border transition-all active:scale-95">
+                    あ ON
+                </button>
+                <button id="toggle-sound-btn" type="button" data-action="toggle-sound" aria-label="おと切り替え"
+                    class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl border transition-all active:scale-95">
+                    🔊 ON
+                </button>
+                <button id="open-settings-btn" type="button" data-action="open-settings" aria-label="設定をひらく"
+                    class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl border transition-all active:scale-95 themed-card">
+                    ⚙️ <ruby>設定<rt>せってい</rt></ruby>
+                </button>
+            </div>
+        </header>
+
+        <!-- メインコンテンツ -->
+        <main class="flex-1 px-4 py-4 space-y-4 pb-8">
+
+            <!-- 1. 成長キャラクター＆EXPステータスカード -->
+            <section class="themed-hero-card p-4 relative overflow-hidden">
+                <div class="flex items-center gap-3.5">
+                    <!-- キャラクターSVGコンテナ -->
+                    <div id="char-wrapper" class="w-28 h-28 shrink-0 relative flex items-center justify-center char-idle">
+                        <div id="char-svg-container" class="w-full h-full"></div>
+                    </div>
+
+                    <!-- レベル・称号・図鑑・バッジ・セリフ -->
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                            <span id="char-level-pill" class="inline-flex items-center gap-1 text-xs font-black px-2.5 py-0.5 rounded-full themed-pill font-num">
+                                Lv.1
+                            </span>
+                            <span id="breakthrough-badge" class="inline-flex items-center gap-0.5 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-500 border border-amber-400/40">
+                                ✨ Lv.100でとっぱ！
+                            </span>
+                        </div>
+
+                        <p id="char-title-text" class="text-sm font-extrabold themed-text-main truncate mb-1.5">
+                            おてつだいシンデレラ
+                        </p>
+
+                        <!-- 図鑑＆バッジボタン -->
+                        <div class="flex items-center gap-1.5 mb-2">
+                            <button type="button" data-action="open-zukan"
+                                class="text-[11px] font-bold px-2.5 py-1 rounded-full border transition-all active:scale-95 flex items-center gap-1 themed-card">
+                                <span>📖</span> <ruby>進化<rt>しんか</rt></ruby>ずかん
+                            </button>
+                            <button type="button" data-action="open-badges"
+                                class="text-[11px] font-bold px-2.5 py-1 rounded-full border transition-all active:scale-95 flex items-center gap-1 themed-card">
+                                <span>🏅</span>
+                                <span id="badge-count-text" class="font-num">0/10</span>
+                            </button>
+                        </div>
+
+                        <!-- 応援吹き出し -->
+                        <div class="rounded-2xl px-3 py-2 border themed-input">
+                            <p id="char-speech" class="text-[11px] font-bold themed-text-sub leading-relaxed">
+                                いっしょにコツコツためよう！
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXPゲージ（目標を変えてもリセットされない継続ステータス） -->
+                <div class="mt-3.5 pt-3 border-t border-current/10">
+                    <div class="flex items-center justify-between text-[11px] font-bold mb-1.5">
+                        <span id="exp-next-label" class="themed-text-sub">
+                            つぎのLvまで あと <span id="exp-to-next" class="font-num font-extrabold themed-accent-1">30</span> EXP
+                        </span>
+                        <span class="themed-text-muted font-num">
+                            <ruby>累計<rt>るいけい</rt></ruby> <span id="total-exp-display" class="font-extrabold themed-accent-3">0</span> EXP
+                        </span>
+                    </div>
+                    <div class="w-full h-3 themed-track rounded-full overflow-hidden p-0.5">
+                        <div id="exp-progress-bar" class="h-full themed-exp-bar rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. 目標設定・進捗カード -->
+            <section class="themed-card p-5 relative overflow-hidden">
+                <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1.5 themed-pill">
+                            🎯 いまの<ruby>目標<rt>もくひょう</rt></ruby>
+                        </span>
+                        <h2 id="goal-title-display" class="text-lg font-extrabold themed-text-main leading-snug truncate">
+                            ほしいゲームソフト
+                        </h2>
+                    </div>
+                    <button type="button" data-action="open-goal"
+                        class="shrink-0 text-xs font-bold px-3 py-2 rounded-2xl transition-all active:scale-95 flex items-center gap-1 themed-input">
+                        <span>✏️</span> かえる
+                    </button>
+                </div>
+
+                <!-- 現在の目標貯金額 & 達成率 -->
+                <div class="mt-4 flex items-baseline justify-between">
+                    <div>
+                        <p class="text-xs themed-text-muted font-bold mb-0.5">
+                            いまの<ruby>貯金<rt>ちょきん</rt></ruby>
+                        </p>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-lg font-extrabold themed-accent-1 font-num">¥</span>
+                            <span id="current-savings-display" class="text-4xl font-black themed-text-main font-num tracking-tight">0</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span id="progress-percent-display" class="text-2xl font-black themed-accent-1 font-num">0%</span>
+                        <p class="text-xs themed-text-muted font-num font-bold">
+                            <ruby>目標<rt>もくひょう</rt></ruby> ¥<span id="goal-amount-display">6,500</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- プログレスバー -->
+                <div class="mt-3.5">
+                    <div class="w-full h-4 themed-track rounded-full overflow-hidden p-0.5">
+                        <div id="goal-progress-bar" class="h-full themed-goal-bar rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+                    </div>
+                    <div class="mt-2 flex justify-between items-center text-xs">
+                        <span id="remaining-text" class="themed-text-sub font-bold">あと ¥6,500！</span>
+                        <span id="count-badge" class="font-bold px-2.5 py-0.5 rounded-full themed-pill">0回がまん</span>
+                    </div>
+                </div>
+
+                <!-- 目標達成お祝いバナー＆「次の目標へチャレンジ」ボタン -->
+                <div id="congrats-banner" class="hidden mt-4 rounded-2xl p-4 text-center themed-btn-primary">
+                    <p class="text-sm font-black">🎉 <ruby>目標達成<rt>もくひょうたっせい</rt></ruby>おめでとう！ 🎉</p>
+                    <p class="text-xs text-white/95 mt-0.5 font-bold">コツコツがんばったキミはさいこうだよ！</p>
+                    <button type="button" data-action="next-goal"
+                        class="mt-3 w-full py-2.5 rounded-xl bg-white/95 text-slate-800 font-extrabold text-xs shadow active:scale-95 transition-all">
+                        🚀 <ruby>次<rt>つぎ</rt></ruby>の<ruby>目標<rt>もくひょう</rt></ruby>へチャレンジ！（Lvはそのまま）
+                    </button>
+                </div>
+            </section>
+
+            <!-- 3. ワンタップ「がまん記録」セクション -->
+            <section>
+                <div class="flex items-center justify-between mb-2.5 px-1">
+                    <h3 class="text-sm font-extrabold themed-text-main flex items-center gap-1.5">
+                        <span>⚡</span> ワンタップで<ruby>記録<rt>きろく</rt></ruby>
+                    </h3>
+                    <button id="toggle-edit-presets-btn" type="button" data-action="toggle-edit-presets"
+                        class="text-xs font-bold px-3.5 py-1.5 rounded-full transition-all active:scale-95 flex items-center gap-1 themed-card">
+                        <span>✏️</span> ボタンをかえる
+                    </button>
+                </div>
+
+                <!-- 編集モード案内バナー -->
+                <div id="edit-mode-banner" class="hidden mb-3 rounded-2xl px-3.5 py-2.5 border themed-input">
+                    <p class="text-xs font-bold themed-accent-3 leading-snug">
+                        🛠️ <ruby>編集<rt>へんしゅう</rt></ruby>モード：タップでなかみをかえる、←→でじゅんばんをかえられるよ！
+                    </p>
+                </div>
+
+                <!-- プリセットボタンの2列グリッド -->
+                <div class="grid grid-cols-2 gap-3" id="preset-grid"></div>
+
+                <!-- 編集モード専用：初期プリセットに戻す -->
+                <div id="reset-presets-area" class="hidden mt-3 flex justify-end">
+                    <button type="button" data-action="open-reset-presets"
+                        class="text-xs font-bold themed-text-muted hover:opacity-80 px-3 py-2 rounded-xl transition-opacity flex items-center gap-1">
+                        <span>🔄</span> おすすめのボタンに<ruby>戻<rt>もど</rt></ruby>す
+                    </button>
+                </div>
+            </section>
+
+            <!-- 4. カスタム単発入力フォーム -->
+            <section class="themed-card p-4">
+                <h3 class="text-sm font-extrabold themed-text-main mb-3 flex items-center gap-1.5">
+                    <span>📝</span> <ruby>自由<rt>じゆう</rt></ruby>に<ruby>入力<rt>にゅうりょく</rt></ruby>して<ruby>記録<rt>きろく</rt></ruby>する
+                </h3>
+                <form id="custom-form" class="space-y-2.5">
+                    <div class="flex gap-2">
+                        <input id="custom-title" type="text" placeholder="例：アイスをがまん" maxlength="24" required
+                            class="themed-input flex-1 min-w-0 rounded-2xl px-3.5 py-3 text-sm font-medium transition-all">
+                        <div class="relative w-28 shrink-0">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 themed-text-muted font-bold text-sm font-num">¥</span>
+                            <input id="custom-amount" type="number" inputmode="numeric" placeholder="150" min="1" max="10000000" required
+                                class="themed-input w-full rounded-2xl pl-7 pr-3 py-3 text-sm font-extrabold font-num transition-all">
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="themed-btn-primary w-full font-extrabold text-sm py-3.5 rounded-2xl active:scale-[0.98] transition-all">
+                        ちょきんばこに<ruby>入<rt>い</rt></ruby>れる 🪙
+                    </button>
+                </form>
+            </section>
+
+            <!-- 5. 履歴リスト -->
+            <section>
+                <div class="flex items-center justify-between mb-2.5 px-1">
+                    <h3 class="text-sm font-extrabold themed-text-main flex items-center gap-1.5">
+                        <span>📖</span> がまん<ruby>履歴<rt>りれき</rt></ruby>
+                    </h3>
+                </div>
+
+                <div id="history-list" class="space-y-2.5"></div>
+
+                <!-- 履歴が空のときの表示 -->
+                <div id="empty-history" class="themed-card p-8 text-center border-dashed">
+                    <p class="text-3xl mb-2">✨</p>
+                    <p class="text-sm font-bold themed-text-sub">まだ<ruby>記録<rt>きろく</rt></ruby>がないよ</p>
+                    <p class="text-xs themed-text-muted mt-1"><ruby>上<rt>うえ</rt></ruby>のボタンをタップして<ruby>最初<rt>さいしょ</rt></ruby>のちょきんをしよう！</p>
+                </div>
+            </section>
+
+            <!-- 6. フッター：「おうちの人へ」あんしんガイド -->
+            <footer class="pt-2 pb-4 text-center">
+                <button type="button" data-action="open-parent"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold themed-text-muted px-4 py-2 rounded-full border themed-card transition-all active:scale-95">
+                    <span>🛡️</span> おうちの人へ（あんしんガイド）
+                </button>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- =========================================================
+         モーダル群
+    ========================================================= -->
+
+    <!-- モーダル1：設定画面 -->
+    <div id="settings-modal" data-modal-backdrop class="hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="themed-modal w-full max-w-[390px] rounded-3xl p-5 shadow-2xl animate-modal max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-extrabold flex items-center gap-2">
+                    <span>⚙️</span> <ruby>設定<rt>せってい</rt></ruby>
+                </h3>
+                <button type="button" data-action="close-modals" class="w-8 h-8 rounded-full themed-input font-bold flex items-center justify-center">✕</button>
+            </div>
+
+            <form id="settings-form" class="space-y-4">
+                <div>
+                    <p class="text-xs font-bold themed-text-muted mb-2">コース（キャラクター＆デザイン）</p>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="set-gender" value="boy" class="peer sr-only">
+                            <div class="p-3 rounded-2xl border-2 text-center font-bold text-xs transition-all themed-input peer-checked:border-sky-400 peer-checked:bg-sky-500/15">
+                                ⚔️ <ruby>男<rt>おとこ</rt></ruby>の子<br><span class="text-[10px] opacity-80"><ruby>勇者<rt>ゆうしゃ</rt></ruby>コース</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="set-gender" value="girl" class="peer sr-only">
+                            <div class="p-3 rounded-2xl border-2 text-center font-bold text-xs transition-all themed-input peer-checked:border-pink-400 peer-checked:bg-pink-500/15">
+                                👑 <ruby>女<rt>おんな</rt></ruby>の子<br><span class="text-[10px] opacity-80">シンデレラ</span>
+                            </div>
+                        </label>
+                    </div>
+                    <p class="text-[10px] themed-text-muted mt-1.5">※コースをかえてもLvとEXPはそのまま引きつがれるよ！</p>
+                </div>
+
+                <div>
+                    <p class="text-xs font-bold themed-text-muted mb-2"><ruby>学年<rt>がくねん</rt></ruby></p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="set-grade" value="4" class="peer sr-only">
+                            <div class="py-2.5 rounded-2xl border-2 text-center font-bold text-xs themed-input peer-checked:border-amber-400 peer-checked:bg-amber-500/15">小4</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="set-grade" value="5" class="peer sr-only">
+                            <div class="py-2.5 rounded-2xl border-2 text-center font-bold text-xs themed-input peer-checked:border-amber-400 peer-checked:bg-amber-500/15">小5</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="set-grade" value="6" class="peer sr-only">
+                            <div class="py-2.5 rounded-2xl border-2 text-center font-bold text-xs themed-input peer-checked:border-amber-400 peer-checked:bg-amber-500/15">小6</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="set-nickname" class="block text-xs font-bold themed-text-muted mb-1.5">ニックネーム</label>
+                    <input id="set-nickname" type="text" maxlength="12" placeholder="未入力でもOK"
+                        class="themed-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-bold">
+                </div>
+
+                <label class="flex items-start gap-2.5 p-3 rounded-2xl themed-input cursor-pointer">
+                    <input id="set-replace-presets" type="checkbox" class="mt-0.5 w-4 h-4 accent-amber-500 rounded">
+                    <span class="text-xs font-bold themed-text-sub leading-snug">
+                        ワンタップボタンを<ruby>新<rt>あたら</rt></ruby>しいコース・<ruby>学年<rt>がくねん</rt></ruby>のおすすめに<ruby>入<rt>い</rt></ruby>れかえる
+                    </span>
+                </label>
+
+                <button type="submit" class="themed-btn-primary w-full py-3 rounded-2xl font-extrabold text-sm active:scale-[0.98] transition-all">
+                    ほぞんする
+                </button>
+            </form>
+
+            <div class="mt-5 pt-4 border-t border-current/10">
+                <button type="button" data-action="open-full-reset"
+                    class="w-full py-2.5 rounded-2xl text-xs font-bold text-rose-500 hover:bg-rose-500/10 transition-colors">
+                    ⚠️ ぜんぶのデータを<ruby>初期化<rt>しょきか</rt></ruby>してさいしょからやり<ruby>直<rt>なお</rt></ruby>す
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- モーダル2：目標編集 -->
+    <div id="goal-modal" data-modal-backdrop class="hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="themed-modal w-full max-w-[390px] rounded-3xl p-5 shadow-2xl animate-modal max-h-[90vh] overflow-y-auto">
+            <h3 class="text-lg font-extrabold mb-3 flex items-center gap-2">
+                <span>🎯</span> <ruby>目標<rt>もくひょう</rt></ruby>をきめよう
+            </h3>
+            <div class="mb-4">
+                <p class="text-[11px] font-bold themed-text-muted mb-2">おすすめからえらぶ：</p>
+                <div class="flex flex-wrap gap-1.5" id="goal-chips"></div>
+            </div>
+            <form id="goal-form" class="space-y-4">
+                <div>
+                    <label for="goal-title-input" class="block text-xs font-bold themed-text-muted mb-1.5">ほしいもの・<ruby>目標<rt>もくひょう</rt></ruby></label>
+                    <input id="goal-title-input" type="text" maxlength="30" required
+                        class="themed-input w-full rounded-2xl px-4 py-3 text-sm font-bold">
+                </div>
+                <div>
+                    <label for="goal-amount-input" class="block text-xs font-bold themed-text-muted mb-1.5"><ruby>目標金額<rt>もくひょうきんがく</rt></ruby>（円）</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 themed-text-muted font-bold font-num">¥</span>
+                        <input id="goal-amount-input" type="number" inputmode="numeric" min="100" max="100000000" required
+                            class="themed-input w-full rounded-2xl pl-8 pr-4 py-3 text-base font-extrabold font-num">
+                    </div>
+                </div>
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" data-action="close-modals" class="flex-1 py-3 rounded-2xl font-bold text-sm themed-input">やめる</button>
+                    <button type="submit" class="flex-1 py-3 rounded-2xl font-extrabold text-sm themed-btn-primary">けってい！</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- モーダル3：プリセット追加・編集 -->
+    <div id="preset-modal" data-modal-backdrop class="hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="themed-modal w-full max-w-[390px] rounded-3xl p-5 shadow-2xl animate-modal max-h-[90vh] overflow-y-auto">
+            <h3 id="preset-modal-title" class="text-lg font-extrabold mb-4 flex items-center gap-2">
+                <span>✨</span> あたらしいボタンをつくる
+            </h3>
+            <form id="preset-form" class="space-y-4">
+                <div>
+                    <label for="preset-icon-input" class="block text-xs font-bold themed-text-muted mb-1.5">アイコン（えもじ）</label>
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <input id="preset-icon-input" type="text" maxlength="4" required
+                            class="themed-input w-16 h-12 rounded-2xl text-center text-2xl">
+                        <p class="text-[11px] themed-text-muted leading-snug">下からえらぶか、すきな絵文字をいれてね</p>
+                    </div>
+                    <div id="emoji-palette" class="grid grid-cols-6 gap-1.5 p-2 rounded-2xl themed-input"></div>
+                </div>
+                <div>
+                    <label for="preset-title-input" class="block text-xs font-bold themed-text-muted mb-1.5">ボタンのなまえ</label>
+                    <input id="preset-title-input" type="text" maxlength="16" placeholder="例：がちゃがちゃがまん" required
+                        class="themed-input w-full rounded-2xl px-4 py-3 text-sm font-bold">
+                </div>
+                <div>
+                    <label for="preset-amount-input" class="block text-xs font-bold themed-text-muted mb-1.5"><ruby>金額<rt>きんがく</rt></ruby>（円）</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 themed-text-muted font-bold font-num">¥</span>
+                        <input id="preset-amount-input" type="number" inputmode="numeric" min="1" max="10000000" placeholder="300" required
+                            class="themed-input w-full rounded-2xl pl-8 pr-4 py-3 text-base font-extrabold font-num">
+                    </div>
+                </div>
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" data-action="close-modals" class="flex-1 py-3 rounded-2xl font-bold text-sm themed-input">やめる</button>
+                    <button type="submit" class="flex-1 py-3 rounded-2xl font-extrabold text-sm themed-btn-primary">ほぞんする</button>
+                </div>
+                <div id="delete-preset-area" class="hidden pt-2 border-t border-current/10">
+                    <button type="button" data-action="delete-preset"
+                        class="w-full py-2.5 rounded-2xl text-rose-500 font-bold text-xs hover:bg-rose-500/10 transition-colors">
+                        🗑️ このボタンをけす
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- モーダル4：バッジコレクション（全10種） -->
+    <div id="badges-modal" data-modal-backdrop class="hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="themed-modal w-full max-w-[390px] rounded-3xl p-5 shadow-2xl animate-modal max-h-[88vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-extrabold flex items-center gap-2">
+                    <span>🏅</span> バッジコレクション
+                </h3>
+                <button type="button" data-action="close-modals" class="w-8 h-8 rounded-full themed-input font-bold flex items-center justify-center">✕</button>
+            </div>
+            <p class="text-xs themed-text-muted mb-4 font-medium">
+                ちょきん・レベルアップ・<ruby>上限突破<rt>じょうげんとっぱ</rt></ruby>をがんばると、キラキラのバッジがふえていくよ！
+            </p>
+            <div id="badges-grid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+    </div>
+
+    <!-- モーダル4B：進化ずかん（全12段階＋上限突破特典） -->
+    <div id="zukan-modal" data-modal-backdrop class="hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="themed-modal w-full max-w-[400px] rounded-3xl p-5 shadow-2xl animate-modal max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="text-lg font-extrabold flex items-center gap-2">
+                    <span>📖</span> <ruby>進化<rt>しんか</rt></ruby>ずかん
+                </h3>
+                <button type="button" data-action="close-modals" class="w-8 h-8 rounded-full themed-input font-bold flex items-center justify-center">✕</button>
+            </div>
+            <p class="text-xs themed-text-muted mb-3 font-medium">
+                Lv.100まで全12だんかいの<ruby>進化<rt>しんか</rt></ruby>と、<ruby>上限突破<rt>じょうげんとっぱ</rt></ruby>のとくべつオーラ！
+            </p>
+
+            <p class="text-xs font-extrabold themed-accent-1 mb-2">✨ <ruby>通常進化<rt>つうじょうしんか</rt></ruby>（全12だんかい）</p>
+            <div id="zukan-stages-grid" class="grid grid-cols-2 gap-2.5 mb-5"></div>
+
+            <p class="text-xs font-extrabold themed-accent-3 mb-2">🌟 <ruby>上限突破<rt>じょうげんとっぱ</rt></ruby>（<ruby>転生<rt>てんせい</rt></ruby>）オーラ特典</p>
+            <div id="zukan-bt-list" class="space-y-2"></div>
+        </div>
+    </div>
+
+    <!-- モーダル4C：上限突破（転生）お祝いモーダル -->
+    <div id="breakthrough-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="themed-modal w-full max-w-[380px] rounded-3xl p-6 shadow-2xl animate-modal text-center border-2 border-amber-400">
+            <div class="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs font-black mb-3 shadow">
+                🌟 LIMIT BREAK!! 🌟
+            </div>
+            <h3 class="text-xl font-black themed-text-main leading-snug">
+                <ruby>上限突破<rt>じょうげんとっぱ</rt></ruby>おめでとう！
+            </h3>
+            <p id="bt-modal-count" class="text-sm font-extrabold text-amber-500 mt-1">
+                ★ 1回目のとっぱ達成！
+            </p>
+            <div id="bt-modal-svg" class="w-32 h-32 mx-auto my-3"></div>
+            <p id="bt-modal-perk" class="text-xs font-bold themed-text-sub bg-amber-400/15 border border-amber-400/30 rounded-2xl p-3 leading-relaxed">
+                新しい栄光オーラが解放されたよ！Lv.1からさらに強く、かがやきながらスタートしよう！
+            </p>
+            <button type="button" data-action="close-modals"
+                class="w-full mt-4 py-3.5 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500 text-white shadow-lg active:scale-95 transition-all">
+                あらたな冒険へ！ 🚀
+            </button>
+        </div>
+    </div>
+
+    <!-- モーダル5：初期プリセット復元確認 -->
+    <div id="reset-presets-modal" data-modal-backdrop class="hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="themed-modal w-full max-w-[360px] rounded-3xl p-6 shadow-2xl animate-modal text-center">
+            <div class="text-3xl mb-2">🔄</div>
+            <h3 class="text-base font-extrabold">おすすめのボタンに<ruby>戻<rt>もど</rt></ruby>す？</h3>
+            <p class="text-xs themed-text-muted mt-1.5 leading-relaxed">
+                いまのコース・<ruby>学年<rt>がくねん</rt></ruby>のおすすめボタン6こにもどるよ。<br>（ちょきんやLvはきえないよ）
+            </p>
+            <div class="flex gap-2.5 mt-5">
+                <button type="button" data-action="close-modals" class="flex-1 py-3 rounded-2xl font-bold text-sm themed-input">やめる</button>
+                <button type="button" data-action="confirm-reset-presets" class="flex-1 py-3 rounded-2xl font-extrabold text-sm bg-amber-500 text-white">もどす</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- モーダル6：全データ初期化（二重確認） -->
+    <div id="full-reset-modal" data-modal-backdrop class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="themed-modal w-full max-w-[360px] rounded-3xl p-6 shadow-2xl animate-modal text-center">
+            <div class="text-3xl mb-2">⚠️</div>
+            <h3 id="full-reset-title" class="text-base font-extrabold text-rose-500">ほんとうにぜんぶけす？</h3>
+            <p id="full-reset-desc" class="text-xs themed-text-muted mt-1.5 leading-relaxed">
+                キャラクターのLv・EXP・<ruby>貯金<rt>ちょきん</rt></ruby><ruby>履歴<rt>りれき</rt></ruby>・バッジがすべてきえて、さいしょのコースえらびにもどります。
+            </p>
+            <div class="flex gap-2.5 mt-5">
+                <button type="button" data-action="close-modals" class="flex-1 py-3 rounded-2xl font-bold text-sm themed-input">やめる</button>
+                <button id="confirm-full-reset-btn" type="button" data-action="confirm-full-reset" class="flex-1 py-3 rounded-2xl font-extrabold text-sm bg-rose-500 text-white">つぎへ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- モーダル7：「おうちの人へ」あんしんガイド -->
+    <div id="parent-modal" data-modal-backdrop class="hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="themed-modal w-full max-w-[390px] rounded-3xl p-5 shadow-2xl animate-modal max-h-[85vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-extrabold flex items-center gap-2">
+                    <span>🛡️</span> おうちの人へ（あんしんガイド）
+                </h3>
+                <button type="button" data-action="close-modals" class="w-8 h-8 rounded-full themed-input font-bold flex items-center justify-center">✕</button>
+            </div>
+            <div class="space-y-3 text-xs themed-text-sub leading-relaxed">
+                <div class="p-3 rounded-2xl themed-input">
+                    <p class="font-extrabold themed-text-main mb-1">📱 データはこの端末の中だけに保存されます</p>
+                    <p>入力された目標や記録は、外部サーバーへ送信されず、お使いのブラウザ内（localStorage）にのみ保存されます。</p>
+                </div>
+                <div class="p-3 rounded-2xl themed-input">
+                    <p class="font-extrabold themed-text-main mb-1">🚫 広告・課金・外部リンクはありません</p>
+                    <p>お子さまが誤って課金したり、外部サイトへ移動したりする仕組みは一切ありません。</p>
+                </div>
+                <div class="p-3 rounded-2xl themed-input">
+                    <p class="font-extrabold themed-text-main mb-1">💡 親子で楽しく金銭教育を</p>
+                    <p>「おてつだいボーナス」や「ほしいものを決めてコツコツ貯める」体験を通じて、計画的なお金の使い方を学べます。</p>
+                </div>
+            </div>
+            <button type="button" data-action="close-modals" class="themed-btn-primary w-full mt-4 py-3 rounded-2xl font-extrabold text-sm">
+                とじる
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JavaScript ロジック（完全版・安全設計）
+    ========================================================= -->
+    <script>
+        (function () {
+            'use strict';
+
+            // =========================================================
+            // 1. 安全なストレージラッパー（サンドボックス環境でもクラッシュしない）
+            // =========================================================
+            const STORAGE_KEY = 'tsumori_chokin_v3';
+            const memoryStore = {};
+            const safeStorage = {
+                getItem(key) {
+                    try {
+                        return window.localStorage.getItem(key);
+                    } catch (e) {
+                        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+                    }
+                },
+                setItem(key, val) {
+                    memoryStore[key] = val;
+                    try {
+                        window.localStorage.setItem(key, val);
+                    } catch (e) {
+                        // フォールバック済み
+                    }
+                },
+                removeItem(key) {
+                    delete memoryStore[key];
+                    try {
+                        window.localStorage.removeItem(key);
+                    } catch (e) {
+                        // フォールバック済み
+                    }
+                }
+            };
+
+            // =========================================================
+            // 2. マスタデータ（性別×学年6パターンのプリセット＆目標チップ・絵文字・バッジ）
+            // =========================================================
+            const PRESETS_BY_PROFILE = {
+                boy_4: [
+                    { id: 'b4_1', icon: '🎰', title: 'ガチャがまん', amount: 300 },
+                    { id: 'b4_2', icon: '🃏', title: 'カードパックがまん', amount: 180 },
+                    { id: 'b4_3', icon: '🍬', title: 'だがしやがまん', amount: 100 },
+                    { id: 'b4_4', icon: '🥤', title: 'じはんきがまん', amount: 150 },
+                    { id: 'b4_5', icon: '🧹', title: 'おてつだいボーナス', amount: 100 },
+                    { id: 'b4_6', icon: '🪙', title: 'おこづかいちょきん', amount: 500 }
+                ],
+                boy_5: [
+                    { id: 'b5_1', icon: '🎮', title: 'ゲームかきんがまん', amount: 500 },
+                    { id: 'b5_2', icon: '🃏', title: 'トレカパックがまん', amount: 200 },
+                    { id: 'b5_3', icon: '🏪', title: 'コンビニおやつがまん', amount: 250 },
+                    { id: 'b5_4', icon: '🥤', title: 'じはんきジュースがまん', amount: 160 },
+                    { id: 'b5_5', icon: '📚', title: 'まんが1さつがまん', amount: 500 },
+                    { id: 'b5_6', icon: '✨', title: 'おてつだいボーナス', amount: 200 }
+                ],
+                boy_6: [
+                    { id: 'b6_1', icon: '🎮', title: 'ゲーム課金がまん', amount: 1000 },
+                    { id: 'b6_2', icon: '🍔', title: '買い食いがまん', amount: 400 },
+                    { id: 'b6_3', icon: '🧋', title: 'コンビニドリンクがまん', amount: 180 },
+                    { id: 'b6_4', icon: '🃏', title: 'カードBOXがまん', amount: 500 },
+                    { id: 'b6_5', icon: '⚽', title: 'おこづかいから先取り', amount: 500 },
+                    { id: 'b6_6', icon: '🧹', title: 'お手伝いボーナス', amount: 300 }
+                ],
+                girl_4: [
+                    { id: 'g4_1', icon: '🎀', title: 'ガチャがまん', amount: 300 },
+                    { id: 'g4_2', icon: '🍦', title: 'アイスがまん', amount: 150 },
+                    { id: 'g4_3', icon: '✏️', title: 'かわいいシールがまん', amount: 200 },
+                    { id: 'g4_4', icon: '🍬', title: 'おかしがまん', amount: 120 },
+                    { id: 'g4_5', icon: '🧹', title: 'おてつだいボーナス', amount: 100 },
+                    { id: 'g4_6', icon: '🪙', title: 'おこづかいちょきん', amount: 500 }
+                ],
+                girl_5: [
+                    { id: 'g5_1', icon: '✨', title: '推しグッズがまん', amount: 500 },
+                    { id: 'g5_2', icon: '🖊️', title: 'かわいい文房具がまん', amount: 300 },
+                    { id: 'g5_3', icon: '🧋', title: 'カフェドリンクがまん', amount: 400 },
+                    { id: 'g5_4', icon: '🧁', title: 'スイーツがまん', amount: 250 },
+                    { id: 'g5_5', icon: '🎀', title: 'ガチャがまん', amount: 300 },
+                    { id: 'g5_6', icon: '💐', title: 'おてつだいボーナス', amount: 200 }
+                ],
+                girl_6: [
+                    { id: 'g6_1', icon: '💖', title: '推し活グッズがまん', amount: 800 },
+                    { id: 'g6_2', icon: '💄', title: 'プチプラコスメがまん', amount: 600 },
+                    { id: 'g6_3', icon: '🧋', title: 'タピオカ・カフェがまん', amount: 500 },
+                    { id: 'g6_4', icon: '🛍️', title: '雑貨屋さん衝動買いがまん', amount: 400 },
+                    { id: 'g6_5', icon: '📚', title: 'まんが・雑誌がまん', amount: 550 },
+                    { id: 'g6_6', icon: '✨', title: 'おこづかい先取り', amount: 500 }
+                ]
+            };
+
+            const GOAL_CHIPS_BY_PROFILE = {
+                boy_4: [
+                    { title: 'ほしいゲームソフト', amount: 6500 },
+                    { title: 'カードBOX', amount: 5400 },
+                    { title: 'まんがセット', amount: 3000 },
+                    { title: 'サッカーボール', amount: 4000 }
+                ],
+                boy_5: [
+                    { title: '新作ゲームソフト', amount: 6800 },
+                    { title: 'コントローラー', amount: 7500 },
+                    { title: 'かっこいいスニーカー', amount: 8000 },
+                    { title: 'まんが全巻セット', amount: 5000 }
+                ],
+                boy_6: [
+                    { title: 'ゲーミングヘッドセット', amount: 9000 },
+                    { title: '新作ゲームソフト', amount: 7000 },
+                    { title: 'スポーツ用品・ウェア', amount: 10000 },
+                    { title: 'ほしい腕時計', amount: 8000 }
+                ],
+                girl_4: [
+                    { title: 'かわいいぬいぐるみ', amount: 3500 },
+                    { title: 'ほしいゲームソフト', amount: 6500 },
+                    { title: 'お絵かきセット', amount: 4000 },
+                    { title: 'おしゃれバッグ', amount: 3800 }
+                ],
+                girl_5: [
+                    { title: '推しのライブグッズ', amount: 5000 },
+                    { title: 'かわいい洋服・コーデ', amount: 6000 },
+                    { title: 'ほしいゲームソフト', amount: 6500 },
+                    { title: 'おしゃれ文房具セット', amount: 3500 }
+                ],
+                girl_6: [
+                    { title: '推し活フルセット', amount: 8000 },
+                    { title: 'おしゃれコーデ一式', amount: 10000 },
+                    { title: 'ワイヤレスイヤホン', amount: 7500 },
+                    { title: 'かわいいコスメセット', amount: 4500 }
+                ]
+            };
+
+            const EMOJI_PALETTE = [
+                '🪙', '🎰', '🎮', '🃏', '🍬', '🍦',
+                '🥤', '🧋', '🧁', '🍔', '📚', '✏️',
+                '🎀', '💖', '💄', '🛍️', '🧹', '✨'
+            ];
+
+            const BADGE_DEFS = [
+                { id: 'first', icon: '🌱', name: 'はじめてのちょきん', desc: 'さいしょの1回をきろくした！' },
+                { id: 'lv10', icon: '⭐', name: 'レベル10とうたつ！', desc: 'キャラクターがLv.10になった！' },
+                { id: 'lv25', icon: '🔥', name: 'レベル25とうたつ！', desc: 'キャラクターがLv.25になった！' },
+                { id: 'lv50', icon: '⚡', name: 'レベル50とうたつ！', desc: 'キャラクターがLv.50になった！' },
+                { id: 'lv100', icon: '👑', name: 'レベル100マスター', desc: 'さいこうのLv.100にとうたつ！' },
+                { id: 'bt1', icon: '🌟', name: 'はじめての上限突破', desc: 'Lv.100をとっぱして転生★1になった！' },
+                { id: 'bt3', icon: '🌌', name: 'でんせつの突破王', desc: '上限突破を3回（★3）たっせい！' },
+                { id: 'count10', icon: '💪', name: '10回がまん名じん', desc: '累計10回きろくした！' },
+                { id: 'custom_btn', icon: '🛠️', name: 'オリジナルボタン', desc: 'ボタンをじぶんでつくった！' },
+                { id: 'goal_clear', icon: '🏆', name: 'もくひょうたっせい！', desc: 'もくひょうきんがくをクリアした！' }
+            ];
+
+            // =========================================================
+            // 3. レベルMAX100 ＆ 上限突破（転生）計算ロジック
+            //    reqExp(lv) = 30 + (lv - 1) * 8  (1周＝100Lv分で合計 42,600 EXP)
+            // =========================================================
+            const MAX_LEVEL = 100;
+            const CYCLE_EXP = 42600;
+
+            function expNeededForNextLevel(level) {
+                return 30 + (level - 1) * 8;
+            }
+
+            function getLevelInfo(totalExp) {
+                const safeExp = Math.max(0, Math.floor(Number(totalExp) || 0));
+                const breakthroughs = Math.floor(safeExp / CYCLE_EXP);
+                let remaining = safeExp % CYCLE_EXP;
+
+                let level = 1;
+                let need = expNeededForNextLevel(level);
+                while (remaining >= need && level < MAX_LEVEL) {
+                    remaining -= need;
+                    level++;
+                    need = expNeededForNextLevel(level);
+                }
+                const percent = Math.min(100, (remaining / need) * 100);
+                return {
+                    level,
+                    breakthroughs,
+                    currentLevelExp: remaining,
+                    nextLevelNeed: need,
+                    expToNext: Math.max(0, need - remaining),
+                    percent
+                };
+            }
+
+            // =========================================================
+            // 4. 全12段階 進化テーブル＆上限突破特典
+            // =========================================================
+            const STAGE_DEFS = [
+                { stage: 1, minLv: 1, maxLv: 4, boy: 'みならい旅人', girl: 'おてつだい少女' },
+                { stage: 2, minLv: 5, maxLv: 9, boy: '木の剣の冒険者', girl: 'リボンのおしゃれ娘' },
+                { stage: 3, minLv: 10, maxLv: 16, boy: '鉄の剣士', girl: 'お花の妖精みならい' },
+                { stage: 4, minLv: 17, maxLv: 24, boy: '蒼き盾の戦士', girl: '魔法のドレス見習い' },
+                { stage: 5, minLv: 25, maxLv: 34, boy: '蒼炎の騎士', girl: 'ガラスの靴の少女' },
+                { stage: 6, minLv: 35, maxLv: 44, boy: '聖銀のパラディン', girl: '星あかりの令嬢' },
+                { stage: 7, minLv: 45, maxLv: 54, boy: '龍殺しの剣聖', girl: '舞踏会のプリンセス' },
+                { stage: 8, minLv: 55, maxLv: 64, boy: '閃光の英雄', girl: 'クリスタルプリンセス' },
+                { stage: 9, minLv: 65, maxLv: 74, boy: '蒼天の大勇者', girl: '虹色ティアラの王女' },
+                { stage: 10, minLv: 75, maxLv: 84, boy: '覇王の勇者', girl: '星降る国のクイーン' },
+                { stage: 11, minLv: 85, maxLv: 99, boy: '伝説の勇者', girl: '奇跡のエンプレス' },
+                { stage: 12, minLv: 100, maxLv: 100, boy: '伝説の黄金神勇者', girl: '銀河の伝説プリンセス' }
+            ];
+
+            const BT_PERKS = [
+                { count: 1, icon: '🪽', name: '★1 光の翼＆星リング', desc: '背後に光る星のリングと翼（勇者：蒼銀の翼 / シンデレラ：妖精の羽）が追加！' },
+                { count: 2, icon: '🔮', name: '★2 回転する神聖魔法陣', desc: '大きく美しい翼と、背後にゆっくり回転する神聖な魔法陣が出現！' },
+                { count: 3, icon: '🌈', name: '★3 虹色オーラ＆光の精霊', desc: '虹色の神聖オーラと周囲に浮かぶ光の精霊が仲間入り！' },
+                { count: 4, icon: '✨', name: '★4 天界の光輪（ヘイロー）', desc: '頭上と背後にまばゆく輝く天界の光輪がプラス！' },
+                { count: 5, icon: '🌌', name: '★5+ 宇宙の星海＆★突破エンブレム', desc: 'ギャラクシー星海エフェクトと金色に輝く「★突破数」エンブレム！' }
+            ];
+
+            function getCharacterStageAndTitle(gender, level) {
+                const def = STAGE_DEFS.find(s => level >= s.minLv && level <= s.maxLv) || STAGE_DEFS[0];
+                return { stage: def.stage, title: gender === 'boy' ? def.boy : def.girl };
+            }
+
+            // =========================================================
+            // 5. オリジナルSVG生成（12段階＋上限突破エフェクト）
+            // =========================================================
+            function buildBreakthroughBackdrop(gender, bt) {
+                if (!bt || bt <= 0) return '';
+                let parts = '';
+
+                if (bt >= 5) {
+                    parts += `
+                        <g class="pulse-glow">
+                            <circle cx="60" cy="62" r="56" fill="url(#galaxyGrad)" opacity="0.38"/>
+                            <circle cx="60" cy="62" r="53" fill="none" stroke="#FDE047" stroke-width="1.5" stroke-dasharray="2 6" class="spin-slow"/>
+                        </g>
+                    `;
+                }
+                if (bt >= 4) {
+                    parts += `<ellipse cx="60" cy="10" rx="18" ry="4" fill="none" stroke="#FDE047" stroke-width="2.2" opacity="0.9"/>`;
+                }
+                if (bt >= 3) {
+                    parts += `
+                        <circle cx="60" cy="64" r="50" fill="none" stroke="url(#rainbowGrad)" stroke-width="3" opacity="0.72" class="spin-reverse"/>
+                        <circle cx="16" cy="36" r="3.5" fill="#7DD3FC"/>
+                        <circle cx="104" cy="40" r="3.5" fill="#F9A8D4"/>
+                    `;
+                }
+                if (bt >= 2) {
+                    const mc = gender === 'boy' ? '#38BDF8' : '#F472B6';
+                    parts += `
+                        <g class="spin-slow" opacity="0.6">
+                            <circle cx="60" cy="64" r="46" fill="none" stroke="${mc}" stroke-width="1.4" stroke-dasharray="8 4"/>
+                            <polygon points="60,20 98,86 22,86" fill="none" stroke="${mc}" stroke-width="1.2"/>
+                            <polygon points="60,108 98,42 22,42" fill="none" stroke="${mc}" stroke-width="1.2"/>
+                        </g>
+                    `;
+                }
+                if (bt >= 2) {
+                    if (gender === 'boy') {
+                        parts += `
+                            <path d="M44 64 Q10 38 6 62 Q18 70 12 84 Q28 82 44 76 Z" fill="#FBBF24" stroke="#FEF08A" stroke-width="1.5" opacity="0.92"/>
+                            <path d="M76 64 Q110 38 114 62 Q102 70 108 84 Q92 82 76 76 Z" fill="#FBBF24" stroke="#FEF08A" stroke-width="1.5" opacity="0.92"/>
+                        `;
+                    } else {
+                        parts += `
+                            <path d="M46 62 Q10 30 8 58 Q16 72 44 72 Z" fill="#BAE6FD" stroke="#60A5FA" stroke-width="1.5" opacity="0.88"/>
+                            <path d="M44 72 Q14 78 18 96 Q34 94 46 80 Z" fill="#FBCFE8" stroke="#F472B6" stroke-width="1.5" opacity="0.88"/>
+                            <path d="M74 62 Q110 30 112 58 Q104 72 76 72 Z" fill="#BAE6FD" stroke="#60A5FA" stroke-width="1.5" opacity="0.88"/>
+                            <path d="M76 72 Q106 78 102 96 Q86 94 74 80 Z" fill="#FBCFE8" stroke="#F472B6" stroke-width="1.5" opacity="0.88"/>
+                        `;
+                    }
+                } else if (bt === 1) {
+                    if (gender === 'boy') {
+                        parts += `
+                            <path d="M44 66 Q20 50 18 68 Q28 74 44 74 Z" fill="#E2E8F0" stroke="#38BDF8" stroke-width="1.2" opacity="0.9"/>
+                            <path d="M76 66 Q100 50 102 68 Q92 74 76 74 Z" fill="#E2E8F0" stroke="#38BDF8" stroke-width="1.2" opacity="0.9"/>
+                        `;
+                    } else {
+                        parts += `
+                            <ellipse cx="28" cy="64" rx="16" ry="9" transform="rotate(-18 28 64)" fill="#FBCFE8" stroke="#F472B6" stroke-width="1.2" opacity="0.85"/>
+                            <ellipse cx="92" cy="64" rx="16" ry="9" transform="rotate(18 92 64)" fill="#FBCFE8" stroke="#F472B6" stroke-width="1.2" opacity="0.85"/>
+                        `;
+                    }
+                }
+                parts += `<circle cx="60" cy="64" r="42" fill="none" stroke="#FDE047" stroke-width="1.2" stroke-dasharray="3 7" opacity="0.8"/>`;
+                return parts;
+            }
+
+            function buildBreakthroughOverlay(bt) {
+                if (!bt || bt < 5) return '';
+                return `
+                    <g transform="translate(86, 4)">
+                        <rect x="0" y="0" width="30" height="16" rx="8" fill="#F59E0B" stroke="#FEF08A" stroke-width="1.5"/>
+                        <text x="15" y="11.5" text-anchor="middle" font-size="9" font-weight="900" fill="#FFFFFF">★${bt}</text>
+                    </g>
+                `;
+            }
+
+            function buildHeroSvg(stage, bt) {
+                const defs = `
+                    <defs>
+                        <linearGradient id="rainbowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#38BDF8"/><stop offset="50%" stop-color="#F472B6"/><stop offset="100%" stop-color="#FBBF24"/>
+                        </linearGradient>
+                        <radialGradient id="galaxyGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#38BDF8"/><stop offset="60%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                `;
+                const btBack = buildBreakthroughBackdrop('boy', bt);
+
+                let stageAura = '';
+                if (stage >= 12) {
+                    stageAura += `<circle cx="60" cy="60" r="47" fill="#FDE047" opacity="0.24"/><circle cx="60" cy="60" r="43" fill="none" stroke="#FDE047" stroke-width="2" stroke-dasharray="6 4" class="spin-slow"/>`;
+                } else if (stage >= 9) {
+                    stageAura += `<circle cx="60" cy="64" r="44" fill="${stage >= 10 ? '#F59E0B' : '#38BDF8'}" opacity="0.18"/>`;
+                }
+                if (stage >= 8) {
+                    stageAura += `<path d="M16 28 L22 18 L20 28 L27 28 L18 40 L20 30 Z" fill="#FDE047"/><path d="M100 26 L105 16 L104 26 L110 26 L102 36 L103 28 Z" fill="#38BDF8"/>`;
+                }
+                if (stage >= 11) {
+                    stageAura += `<polygon points="18,74 22,66 26,74 22,82" fill="#7DD3FC"/><polygon points="94,84 98,76 102,84 98,92" fill="#FDE047"/>`;
+                }
+
+                let cape = '';
+                if (stage === 2 || stage === 3) cape = '<path d="M38 64 L28 96 L92 96 L82 64 Z" fill="#64748B"/>';
+                else if (stage === 4 || stage === 5) cape = '<path d="M35 62 L22 99 L98 99 L85 62 Z" fill="#2563EB"/>';
+                else if (stage === 6) cape = '<path d="M34 60 L20 100 L100 100 L86 60 Z" fill="#E2E8F0" stroke="#38BDF8" stroke-width="2"/>';
+                else if (stage === 7) cape = '<path d="M32 58 L16 102 L104 102 L88 58 Z" fill="#DC2626" stroke="#FBBF24" stroke-width="2"/>';
+                else if (stage === 8 || stage === 9) cape = '<path d="M30 58 L14 103 L106 103 L90 58 Z" fill="#1D4ED8" stroke="#38BDF8" stroke-width="2.5"/>';
+                else if (stage === 10) cape = '<path d="M26 56 L12 105 L108 105 L94 56 Z" fill="#B91C1C" stroke="#FBBF24" stroke-width="3"/>';
+                else if (stage >= 11) cape = `<path d="M24 56 Q10 78 15 106 L60 98 L105 106 Q110 78 96 56 Z" fill="${stage >= 12 ? '#F8FAFC' : '#1E3A8A'}" stroke="#FBBF24" stroke-width="2.8"/>`;
+
+                const armorColor = stage === 1 ? '#3B82F6' : stage <= 3 ? '#475569' : stage === 4 ? '#1E40AF' : stage === 5 ? '#0F172A' : stage === 6 ? '#E2E8F0' : stage === 7 ? '#7F1D1D' : stage <= 9 ? '#1E3A8A' : stage === 10 ? '#991B1B' : stage === 11 ? '#F59E0B' : '#FFFFFF';
+                const trimColor = stage >= 8 ? '#FBBF24' : stage >= 5 ? '#38BDF8' : '#94A3B8';
+                const shoulders = stage >= 3 ? `
+                    <ellipse cx="42" cy="68" rx="7" ry="5" fill="${stage >= 8 ? '#FBBF24' : '#94A3B8'}" stroke="#FFFFFF" stroke-width="1"/>
+                    <ellipse cx="78" cy="68" rx="7" ry="5" fill="${stage >= 8 ? '#FBBF24' : '#94A3B8'}" stroke="#FFFFFF" stroke-width="1"/>
+                ` : '';
+                const scarf = stage === 7 ? '<path d="M44 63 Q60 70 76 63 L72 72 Q60 76 48 72 Z" fill="#EF4444"/>' : '';
+
+                let sword = '';
+                if (stage >= 2) {
+                    const blade = stage === 2 ? '#B45309' : stage <= 4 ? '#CBD5E1' : stage === 5 ? '#38BDF8' : stage === 6 ? '#F8FAFC' : stage === 7 ? '#94A3B8' : stage === 8 ? '#FDE047' : stage >= 11 ? '#7DD3FC' : '#E2E8F0';
+                    const width = stage === 7 || stage >= 11 ? 8 : 6;
+                    const glow = stage >= 5 ? `<rect x="92" y="18" width="13" height="56" rx="6" fill="${stage === 8 || stage >= 12 ? '#FDE047' : '#38BDF8'}" opacity="0.35"/>` : '';
+                    sword = `
+                        ${glow}
+                        <path d="M${98 - width / 2} 22 L98 13 L${98 + width / 2} 22 L${98 + width / 2} 72 L${98 - width / 2} 72 Z" fill="${blade}" stroke="#FFFFFF" stroke-width="1"/>
+                        <rect x="89" y="70" width="18" height="5" rx="2" fill="#FBBF24"/>
+                        <rect x="96" y="75" width="4" height="10" rx="1.5" fill="#78350F"/>
+                    `;
+                }
+
+                let shield = '';
+                if (stage >= 4) {
+                    const sc = stage === 4 || stage === 5 ? '#2563EB' : stage === 6 ? '#E2E8F0' : stage >= 10 ? '#FBBF24' : '#38BDF8';
+                    shield = `
+                        <path d="M16 66 L36 66 L36 84 Q26 96 16 84 Z" fill="${sc}" stroke="#FFFFFF" stroke-width="2"/>
+                        <path d="M26 70 L26 88 M20 77 L32 77" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                    `;
+                }
+
+                let headAcc = '';
+                if (stage <= 2) headAcc = '<rect x="40" y="34" width="40" height="5.5" rx="2.5" fill="#EF4444"/>';
+                else if (stage >= 3 && stage <= 5) headAcc = '<path d="M41 36 Q60 30 79 36" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>';
+                else if (stage >= 6 && stage <= 8) headAcc = '<path d="M40 35 Q60 28 80 35" fill="none" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="31" r="3.2" fill="#38BDF8"/>';
+                else if (stage === 9) headAcc = '<path d="M36 36 L26 24 L42 30 Z M84 36 L94 24 L78 30 Z" fill="#38BDF8"/><path d="M41 35 Q60 29 79 35" fill="none" stroke="#FBBF24" stroke-width="3.5"/>';
+                else headAcc = `<polygon points="44,33 48,15 55,24 60,11 65,24 72,15 76,33" fill="#FBBF24" stroke="#D97706" stroke-width="1.5" stroke-linejoin="round"/><circle cx="60" cy="14" r="3" fill="${stage >= 12 ? '#FFFFFF' : '#38BDF8'}"/>`;
+
+                return `
+                    <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md" aria-label="勇者キャラクター">
+                        ${defs}
+                        ${btBack}
+                        ${stageAura}
+                        ${cape}
+                        <path d="M40 96 L44 64 L76 64 L80 96 Z" fill="${armorColor}" stroke="${trimColor}" stroke-width="2"/>
+                        <rect x="44" y="78" width="32" height="5" fill="${trimColor}"/>
+                        ${shoulders}
+                        ${scarf}
+                        <rect x="46" y="96" width="10" height="12" rx="4" fill="#1E293B"/>
+                        <rect x="64" y="96" width="10" height="12" rx="4" fill="#1E293B"/>
+                        ${sword}
+                        ${shield}
+                        <circle cx="60" cy="48" r="19" fill="#FDE68A"/>
+                        <path d="M39 45 Q42 22 60 22 Q78 22 81 45 L75 36 L68 41 L60 32 L52 41 L45 36 Z" fill="${stage >= 12 ? '#FDE047' : stage >= 11 ? '#F59E0B' : '#1E293B'}"/>
+                        ${headAcc}
+                        <circle cx="53" cy="49" r="3" fill="#0F172A"/><circle cx="54" cy="48" r="1.1" fill="#FFFFFF"/>
+                        <circle cx="67" cy="49" r="3" fill="#0F172A"/><circle cx="68" cy="48" r="1.1" fill="#FFFFFF"/>
+                        <path d="M55 57 Q60 61 65 57" fill="none" stroke="#92400E" stroke-width="2.2" stroke-linecap="round"/>
+                        ${buildBreakthroughOverlay(bt)}
+                    </svg>
+                `;
+            }
+
+            function buildCinderellaSvg(stage, bt) {
+                const defs = `
+                    <defs>
+                        <linearGradient id="rainbowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#F472B6"/><stop offset="50%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#FDE047"/>
+                        </linearGradient>
+                        <radialGradient id="galaxyGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#F472B6"/><stop offset="60%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#FFFBFD" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                `;
+                const btBack = buildBreakthroughBackdrop('girl', bt);
+
+                let stageAura = '';
+                if (stage >= 12) {
+                    stageAura += `<circle cx="60" cy="60" r="47" fill="#BAE6FD" opacity="0.28"/><circle cx="60" cy="60" r="43" fill="none" stroke="#F472B6" stroke-width="2" stroke-dasharray="5 5" class="spin-slow"/>`;
+                } else if (stage >= 9) {
+                    stageAura += `<circle cx="60" cy="64" r="44" fill="#F9A8D4" opacity="0.22"/>`;
+                }
+                if (stage >= 4) {
+                    stageAura += `<path d="M16 32 L18 26 L20 32 L26 34 L20 36 L18 42 L16 36 L10 34 Z" fill="#FBBF24"/>`;
+                }
+                if (stage >= 8) {
+                    stageAura += `<g transform="translate(88, 20)"><circle cx="8" cy="8" r="5" fill="#60A5FA"/><polygon points="12,7 16,9 12,10" fill="#FBBF24"/><circle cx="9.5" cy="7" r="1" fill="#1E293B"/></g>`;
+                }
+                if (stage >= 11) {
+                    stageAura += `<polygon points="18,76 22,68 26,76 22,84" fill="#F472B6"/><polygon points="94,84 98,76 102,84 98,92" fill="#60A5FA"/>`;
+                }
+
+                const dressMain = stage === 1 ? '#CBD5E1' : stage === 2 ? '#F9A8D4' : stage === 3 ? '#FBCFE8' : stage === 4 ? '#C4B5FD' : stage <= 6 ? '#60A5FA' : stage === 7 ? '#F472B6' : stage === 8 ? '#7DD3FC' : stage === 9 ? '#A78BFA' : stage === 10 ? '#3B82F6' : stage === 11 ? '#EC4899' : '#FFFFFF';
+                const dressSub = stage === 1 ? '#FFFFFF' : stage >= 10 ? '#FEF08A' : '#DBEAFE';
+                const royalCape = stage >= 10 ? `<path d="M30 62 Q14 82 20 106 L60 100 L100 106 Q106 82 90 62 Z" fill="${stage >= 12 ? '#BAE6FD' : '#F472B6'}" opacity="0.55"/>` : '';
+
+                let item = '';
+                if (stage === 1) {
+                    item = '<line x1="94" y1="42" x2="94" y2="90" stroke="#B45309" stroke-width="3"/><path d="M88 88 L100 88 L103 100 L85 100 Z" fill="#F59E0B"/>';
+                } else if (stage >= 3) {
+                    item = `<line x1="94" y1="42" x2="94" y2="86" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/><path d="M94 28 L97 36 L105 38 L97 41 L94 49 L91 41 L83 38 L91 36 Z" fill="${stage >= 8 ? '#7DD3FC' : '#FDE047'}" stroke="#F59E0B" stroke-width="1"/>`;
+                }
+
+                const glassSlipper = stage >= 5 ? `<g transform="translate(8, 84) scale(0.8)"><path d="M4 18 Q12 18 16 10 L22 10 L20 22 L4 22 Z" fill="#BAE6FD" stroke="#38BDF8" stroke-width="1.5"/></g>` : '';
+                const necklace = stage >= 6 ? '<path d="M51 66 Q60 72 69 66" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-dasharray="2 2"/><circle cx="60" cy="70" r="2.5" fill="#38BDF8"/>' : '';
+
+                let headAcc = '';
+                if (stage === 1) headAcc = '<path d="M44 28 Q60 16 76 28 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>';
+                else if (stage === 2) headAcc = '<path d="M48 24 L38 18 L40 28 Z M72 24 L82 18 L80 28 Z" fill="#FB7185"/><circle cx="60" cy="24" r="4" fill="#F472B6"/>';
+                else if (stage === 3) headAcc = '<circle cx="46" cy="28" r="4.5" fill="#FB7185"/><circle cx="60" cy="24" r="4.5" fill="#FBBF24"/><circle cx="74" cy="28" r="4.5" fill="#60A5FA"/>';
+                else if (stage <= 6) headAcc = '<path d="M46 26 Q60 17 74 26" fill="none" stroke="#60A5FA" stroke-width="4.5" stroke-linecap="round"/>';
+                else if (stage <= 8) headAcc = '<polygon points="48,30 53,19 60,25 67,19 72,30" fill="#E2E8F0" stroke="#60A5FA" stroke-width="1.2"/><circle cx="60" cy="21" r="2.5" fill="#38BDF8"/>';
+                else if (stage === 9) headAcc = '<polygon points="46,31 51,18 56,25 60,14 64,25 69,18 74,31" fill="url(#rainbowGrad)" stroke="#FFFFFF" stroke-width="1.2"/>';
+                else headAcc = `<polygon points="45,31 50,16 56,24 60,12 64,24 70,16 75,31" fill="#FBBF24" stroke="#D97706" stroke-width="1.3" stroke-linejoin="round"/><circle cx="60" cy="15" r="3" fill="${stage >= 12 ? '#60A5FA' : '#F472B6'}"/>`;
+
+                return `
+                    <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md" aria-label="シンデレラキャラクター">
+                        ${defs}
+                        ${btBack}
+                        ${stageAura}
+                        ${royalCape}
+                        <path d="M26 102 Q60 112 94 102 L75 64 L45 64 Z" fill="${dressMain}" stroke="${stage >= 12 ? '#60A5FA' : 'none'}" stroke-width="1.5"/>
+                        <path d="M44 64 Q60 74 76 64 L84 96 Q60 104 36 96 Z" fill="${dressSub}" opacity="0.6"/>
+                        ${stage >= 4 ? '<path d="M28 100 Q44 92 60 100 Q76 92 92 100" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.85"/>' : ''}
+                        ${necklace}
+                        ${glassSlipper}
+                        ${item}
+                        <circle cx="60" cy="20" r="9" fill="#FBBF24"/>
+                        <circle cx="60" cy="48" r="18.5" fill="#FFEDD5"/>
+                        <path d="M40 46 Q43 24 60 24 Q77 24 80 46 Q71 35 60 37 Q49 35 40 46 Z" fill="#FBBF24"/>
+                        ${headAcc}
+                        <circle cx="53" cy="49" r="2.8" fill="#4C1D95"/><circle cx="54" cy="48" r="1.1" fill="#FFFFFF"/>
+                        <circle cx="67" cy="49" r="2.8" fill="#4C1D95"/><circle cx="68" cy="48" r="1.1" fill="#FFFFFF"/>
+                        <ellipse cx="47" cy="54" rx="3.8" ry="2.1" fill="#FB7185" opacity="0.45"/>
+                        <ellipse cx="73" cy="54" rx="3.8" ry="2.1" fill="#FB7185" opacity="0.45"/>
+                        <path d="M56 56 Q60 60 64 56" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"/>
+                        ${buildBreakthroughOverlay(bt)}
+                    </svg>
+                `;
+            }
+
+            // =========================================================
+            // 6. ユーティリティ＆状態管理
+            // =========================================================
+            function cloneList(arr) {
+                return arr.map(item => ({ ...item }));
+            }
+            function getProfileKey(gender, grade) {
+                const g = gender === 'boy' ? 'boy' : 'girl';
+                const gr = [4, 5, 6].includes(Number(grade)) ? Number(grade) : 4;
+                return `${g}_${gr}`;
+            }
+            function formatYen(num) {
+                return Number(num || 0).toLocaleString('ja-JP');
+            }
+            function formatDate(iso) {
+                try {
+                    const d = new Date(iso);
+                    return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+                } catch (e) {
+                    return '';
+                }
+            }
+            function escapeHtml(str) {
+                return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+            }
+
+            function createDefaultState() {
+                return {
+                    profileSet: false,
+                    gender: 'girl',
+                    grade: 4,
+                    nickname: '',
+                    totalExp: 0,
+                    totalRecordCount: 0,
+                    maxStageReached: 1,
+                    goalTitle: 'ほしいゲームソフト',
+                    goalAmount: 6500,
+                    presets: cloneList(PRESETS_BY_PROFILE.girl_4),
+                    records: [],
+                    badges: [],
+                    rubyEnabled: true,
+                    soundEnabled: true
+                };
+            }
+
+            function loadState() {
+                try {
+                    const saved = safeStorage.getItem(STORAGE_KEY);
+                    if (saved) {
+                        const p = JSON.parse(saved);
+                        const base = createDefaultState();
+                        return {
+                            ...base,
+                            ...p,
+                            gender: p.gender === 'boy' ? 'boy' : 'girl',
+                            grade: [4, 5, 6].includes(Number(p.grade)) ? Number(p.grade) : 4,
+                            goalAmount: Number(p.goalAmount) > 0 ? Number(p.goalAmount) : base.goalAmount,
+                            totalExp: Number(p.totalExp) >= 0 ? Number(p.totalExp) : 0,
+                            totalRecordCount: Number(p.totalRecordCount) >= 0 ? Number(p.totalRecordCount) : (Array.isArray(p.records) ? p.records.length : 0),
+                            maxStageReached: Number(p.maxStageReached) >= 1 ? Number(p.maxStageReached) : 1,
+                            presets: Array.isArray(p.presets) ? p.presets : base.presets,
+                            records: Array.isArray(p.records) ? p.records : [],
+                            badges: Array.isArray(p.badges) ? p.badges : []
+                        };
+                    }
+                } catch (e) {
+                    // 破損時はデフォルトにフォールバック
+                }
+                return createDefaultState();
+            }
+
+            // =========================================================
+            // 7. アプリ初期化メイン関数
+            // =========================================================
+            function init() {
+                let state = loadState();
+                let isEditMode = false;
+                let editingPresetId = null;
+                let fullResetStep = 1;
+                let obSelectedGender = null;
+                let obSelectedGrade = null;
+                let audioCtx = null;
+
+                function saveState() {
+                    try {
+                        safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    } catch (e) {}
+                }
+
+                function getCurrentSavings() {
+                    return state.records.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+                }
+
+                let wasGoalAchieved = getCurrentSavings() >= state.goalAmount;
+                let initialLvInfo = getLevelInfo(state.totalExp);
+                let currentLevelCache = initialLvInfo.level;
+                let currentBtCache = initialLvInfo.breakthroughs;
+                let currentStageCache = getCharacterStageAndTitle(state.gender, initialLvInfo.level).stage;
+
+                // DOM要素の取得
+                const el = (id) => document.getElementById(id);
+                const onboardingScreen = el('onboarding-screen');
+                const obGenderBoy = el('ob-gender-boy');
+                const obGenderGirl = el('ob-gender-girl');
+                const obGradeBtns = document.querySelectorAll('.ob-grade-btn');
+                const obNickname = el('ob-nickname');
+                const obError = el('ob-error');
+
+                const headerEmblem = el('header-emblem');
+                const headerSubtitle = el('header-subtitle');
+                const toggleRubyBtn = el('toggle-ruby-btn');
+                const toggleSoundBtn = el('toggle-sound-btn');
+
+                const charWrapper = el('char-wrapper');
+                const charSvgContainer = el('char-svg-container');
+                const charLevelPill = el('char-level-pill');
+                const breakthroughBadge = el('breakthrough-badge');
+                const charTitleText = el('char-title-text');
+                const charSpeech = el('char-speech');
+                const badgeCountText = el('badge-count-text');
+                const expNextLabel = el('exp-next-label');
+                const totalExpDisplay = el('total-exp-display');
+                const expProgressBar = el('exp-progress-bar');
+
+                const goalTitleDisplay = el('goal-title-display');
+                const goalAmountDisplay = el('goal-amount-display');
+                const currentSavingsDisplay = el('current-savings-display');
+                const progressPercentDisplay = el('progress-percent-display');
+                const goalProgressBar = el('goal-progress-bar');
+                const remainingText = el('remaining-text');
+                const countBadge = el('count-badge');
+                const congratsBanner = el('congrats-banner');
+
+                const presetGrid = el('preset-grid');
+                const toggleEditPresetsBtn = el('toggle-edit-presets-btn');
+                const editModeBanner = el('edit-mode-banner');
+                const resetPresetsArea = el('reset-presets-area');
+
+                const customForm = el('custom-form');
+                const customTitleInput = el('custom-title');
+                const customAmountInput = el('custom-amount');
+
+                const historyList = el('history-list');
+                const emptyHistory = el('empty-history');
+                const toastContainer = el('toast-container');
+
+                // モーダル類
+                const settingsModal = el('settings-modal');
+                const settingsForm = el('settings-form');
+                const setNicknameInput = el('set-nickname');
+                const setReplacePresets = el('set-replace-presets');
+
+                const goalModal = el('goal-modal');
+                const goalForm = el('goal-form');
+                const goalTitleInput = el('goal-title-input');
+                const goalAmountInput = el('goal-amount-input');
+                const goalChipsEl = el('goal-chips');
+
+                const presetModal = el('preset-modal');
+                const presetModalTitle = el('preset-modal-title');
+                const presetForm = el('preset-form');
+                const presetIconInput = el('preset-icon-input');
+                const presetTitleInput = el('preset-title-input');
+                const presetAmountInput = el('preset-amount-input');
+                const emojiPaletteEl = el('emoji-palette');
+                const deletePresetArea = el('delete-preset-area');
+
+                const badgesModal = el('badges-modal');
+                const badgesGrid = el('badges-grid');
+
+                const zukanModal = el('zukan-modal');
+                const zukanStagesGrid = el('zukan-stages-grid');
+                const zukanBtList = el('zukan-bt-list');
+
+                const breakthroughModal = el('breakthrough-modal');
+                const btModalCount = el('bt-modal-count');
+                const btModalSvg = el('bt-modal-svg');
+                const btModalPerk = el('bt-modal-perk');
+
+                const resetPresetsModal = el('reset-presets-modal');
+                const fullResetModal = el('full-reset-modal');
+                const fullResetTitle = el('full-reset-title');
+                const fullResetDesc = el('full-reset-desc');
+                const confirmFullResetBtn = el('confirm-full-reset-btn');
+                const parentModal = el('parent-modal');
+
+                const ALL_MODALS = [
+                    settingsModal, goalModal, presetModal, badgesModal,
+                    zukanModal, breakthroughModal, resetPresetsModal,
+                    fullResetModal, parentModal
+                ];
+
+                function closeAllModals() {
+                    ALL_MODALS.forEach(m => { if (m) m.classList.add('hidden'); });
+                }
+
+                // =========================================================
+                // 効果音（すべて try/catch で完全保護）
+                // =========================================================
+                function getAudioContext() {
+                    try {
+                        if (!audioCtx) {
+                            const AC = window.AudioContext || window.webkitAudioContext;
+                            if (AC) audioCtx = new AC();
+                        }
+                        if (audioCtx && audioCtx.state === 'suspended') {
+                            audioCtx.resume().catch(() => {});
+                        }
+                        return audioCtx;
+                    } catch (e) {
+                        return null;
+                    }
+                }
+
+                function playTapSound() {
+                    if (!state.soundEnabled) return;
+                    try {
+                        const ctx = getAudioContext();
+                        if (!ctx) return;
+                        const now = ctx.currentTime;
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(660, now);
+                        gain.gain.setValueAtTime(0.08, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.07);
+                    } catch (e) {}
+                }
+
+                function playCoinSound() {
+                    if (!state.soundEnabled) return;
+                    try {
+                        const ctx = getAudioContext();
+                        if (!ctx) return;
+                        const now = ctx.currentTime;
+                        [{ f: 987.77, s: 0, d: 0.09 }, { f: 1318.51, s: 0.075, d: 0.28 }].forEach(n => {
+                            const osc = ctx.createOscillator();
+                            const gain = ctx.createGain();
+                            osc.type = 'sine';
+                            osc.frequency.setValueAtTime(n.f, now + n.s);
+                            gain.gain.setValueAtTime(0.001, now + n.s);
+                            gain.gain.exponentialRampToValueAtTime(0.18, now + n.s + 0.015);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + n.s + n.d);
+                            osc.connect(gain);
+                            gain.connect(ctx.destination);
+                            osc.start(now + n.s);
+                            osc.stop(now + n.s + n.d + 0.02);
+                        });
+                    } catch (e) {}
+                }
+
+                function playFanfareSound() {
+                    if (!state.soundEnabled) return;
+                    try {
+                        const ctx = getAudioContext();
+                        if (!ctx) return;
+                        const now = ctx.currentTime;
+                        [
+                            { f: 523.25, s: 0.0, d: 0.14 },
+                            { f: 659.25, s: 0.11, d: 0.14 },
+                            { f: 783.99, s: 0.22, d: 0.14 },
+                            { f: 1046.50, s: 0.34, d: 0.45 }
+                        ].forEach(n => {
+                            const osc = ctx.createOscillator();
+                            const gain = ctx.createGain();
+                            osc.type = 'triangle';
+                            osc.frequency.setValueAtTime(n.f, now + n.s);
+                            gain.gain.setValueAtTime(0.001, now + n.s);
+                            gain.gain.exponentialRampToValueAtTime(0.2, now + n.s + 0.02);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + n.s + n.d);
+                            osc.connect(gain);
+                            gain.connect(ctx.destination);
+                            osc.start(now + n.s);
+                            osc.stop(now + n.s + n.d + 0.03);
+                        });
+                    } catch (e) {}
+                }
+
+                function playBreakthroughFanfare() {
+                    if (!state.soundEnabled) return;
+                    try {
+                        const ctx = getAudioContext();
+                        if (!ctx) return;
+                        const now = ctx.currentTime;
+                        [
+                            { f: 523.25, s: 0.00, d: 0.12 },
+                            { f: 659.25, s: 0.10, d: 0.12 },
+                            { f: 783.99, s: 0.20, d: 0.12 },
+                            { f: 1046.50, s: 0.30, d: 0.18 },
+                            { f: 987.77, s: 0.48, d: 0.12 },
+                            { f: 1046.50, s: 0.60, d: 0.16 },
+                            { f: 1318.51, s: 0.76, d: 0.65 }
+                        ].forEach(n => {
+                            const osc = ctx.createOscillator();
+                            const gain = ctx.createGain();
+                            osc.type = 'triangle';
+                            osc.frequency.setValueAtTime(n.f, now + n.s);
+                            gain.gain.setValueAtTime(0.001, now + n.s);
+                            gain.gain.exponentialRampToValueAtTime(0.22, now + n.s + 0.02);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + n.s + n.d);
+                            osc.connect(gain);
+                            gain.connect(ctx.destination);
+                            osc.start(now + n.s);
+                            osc.stop(now + n.s + n.d + 0.03);
+                        });
+                    } catch (e) {}
+                }
+
+                // =========================================================
+                // 紙吹雪（try/catch で完全保護）
+                // =========================================================
+                function launchConfetti() {
+                    try {
+                        const canvas = el('confetti-canvas');
+                        if (!canvas) return;
+                        const ctx = canvas.getContext('2d');
+                        if (!ctx) return;
+                        canvas.width = window.innerWidth;
+                        canvas.height = window.innerHeight;
+                        const colors = state.gender === 'boy'
+                            ? ['#38BDF8', '#34D399', '#FBBF24', '#60A5FA', '#FFFFFF']
+                            : ['#FB7185', '#F472B6', '#60A5FA', '#FBBF24', '#A78BFA'];
+                        const particles = [];
+                        for (let i = 0; i < 100; i++) {
+                            particles.push({
+                                x: Math.random() * canvas.width,
+                                y: Math.random() * canvas.height * 0.4 - canvas.height * 0.2,
+                                w: Math.random() * 8 + 5,
+                                h: Math.random() * 5 + 4,
+                                color: colors[Math.floor(Math.random() * colors.length)],
+                                vx: (Math.random() - 0.5) * 4.8,
+                                vy: Math.random() * 3 + 2.5,
+                                angle: Math.random() * Math.PI * 2,
+                                vAngle: (Math.random() - 0.5) * 0.2,
+                                opacity: 1
+                            });
+                        }
+                        let frame = 0;
+                        function animate() {
+                            ctx.clearRect(0, 0, canvas.width, canvas.height);
+                            let active = false;
+                            particles.forEach(p => {
+                                p.x += p.vx;
+                                p.y += p.vy;
+                                p.vy += 0.05;
+                                p.angle += p.vAngle;
+                                if (frame > 90) p.opacity = Math.max(0, p.opacity - 0.015);
+                                if (p.opacity > 0 && p.y < canvas.height + 20) {
+                                    active = true;
+                                    ctx.save();
+                                    ctx.globalAlpha = p.opacity;
+                                    ctx.translate(p.x, p.y);
+                                    ctx.rotate(p.angle);
+                                    ctx.fillStyle = p.color;
+                                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                                    ctx.restore();
+                                }
+                            });
+                            frame++;
+                            if (active && frame < 190) requestAnimationFrame(animate);
+                            else ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        }
+                        requestAnimationFrame(animate);
+                    } catch (e) {}
+                }
+
+                // =========================================================
+                // オンボーディングUI更新
+                // =========================================================
+                function updateOnboardingUI() {
+                    [obGenderBoy, obGenderGirl].forEach(card => {
+                        card.classList.remove('border-sky-400', 'ring-2', 'ring-sky-400/50', 'border-pink-400', 'ring-pink-400/50');
+                        card.querySelector('.ob-check').classList.add('hidden');
+                    });
+                    if (obSelectedGender === 'boy') {
+                        obGenderBoy.classList.add('border-sky-400', 'ring-2', 'ring-sky-400/50');
+                        obGenderBoy.querySelector('.ob-check').classList.remove('hidden');
+                    } else if (obSelectedGender === 'girl') {
+                        obGenderGirl.classList.add('border-pink-400', 'ring-2', 'ring-pink-400/50');
+                        obGenderGirl.querySelector('.ob-check').classList.remove('hidden');
+                    }
+                    obGradeBtns.forEach(btn => {
+                        const g = Number(btn.getAttribute('data-grade'));
+                        if (g === obSelectedGrade) {
+                            btn.className = 'ob-grade-btn py-3.5 rounded-2xl border-2 border-amber-400 bg-amber-400/20 text-amber-200 font-extrabold text-sm transition-all';
+                        } else {
+                            btn.className = 'ob-grade-btn py-3.5 rounded-2xl border-2 border-slate-700 bg-slate-800/70 text-slate-200 font-extrabold text-sm transition-all active:scale-95';
+                        }
+                    });
+                }
+
+                // =========================================================
+                // テーマ・ヘッダー・トースト
+                // =========================================================
+                function applyThemeAndHeader() {
+                    document.documentElement.setAttribute('data-theme', state.gender);
+                    const namePrefix = state.nickname ? `${state.nickname}・` : '';
+                    if (state.gender === 'boy') {
+                        headerEmblem.textContent = '⚔️';
+                        headerSubtitle.textContent = `${namePrefix}小${state.grade} 勇者コース`;
+                    } else {
+                        headerEmblem.textContent = '👑';
+                        headerSubtitle.textContent = `${namePrefix}小${state.grade} シンデレラコース`;
+                    }
+
+                    if (state.rubyEnabled) {
+                        document.body.classList.remove('ruby-off');
+                        document.body.classList.add('ruby-on');
+                        toggleRubyBtn.textContent = 'あ ON';
+                        toggleRubyBtn.className = 'text-[11px] font-bold px-2.5 py-1.5 rounded-xl border transition-all active:scale-95 bg-amber-400/20 text-amber-500 border-amber-400/50';
+                    } else {
+                        document.body.classList.remove('ruby-on');
+                        document.body.classList.add('ruby-off');
+                        toggleRubyBtn.textContent = 'あ OFF';
+                        toggleRubyBtn.className = 'text-[11px] font-bold px-2.5 py-1.5 rounded-xl border transition-all active:scale-95 themed-input themed-text-muted';
+                    }
+
+                    if (state.soundEnabled) {
+                        toggleSoundBtn.textContent = '🔊 ON';
+                        toggleSoundBtn.className = 'text-[11px] font-bold px-2.5 py-1.5 rounded-xl border transition-all active:scale-95 bg-emerald-500/15 text-emerald-500 border-emerald-500/40';
+                    } else {
+                        toggleSoundBtn.textContent = '🔇 OFF';
+                        toggleSoundBtn.className = 'text-[11px] font-bold px-2.5 py-1.5 rounded-xl border transition-all active:scale-95 themed-input themed-text-muted';
+                    }
+                }
+
+                function showCharinToast(amount) {
+                    const toast = document.createElement('div');
+                    toast.className = 'animate-charin absolute left-1/2 top-0 themed-btn-primary font-extrabold text-sm px-5 py-2.5 rounded-full flex items-center gap-1.5 whitespace-nowrap';
+                    toast.innerHTML = `<span>🪙</span><span class="font-num">+¥${formatYen(amount)}</span><span>チャリン！</span>`;
+                    toastContainer.appendChild(toast);
+                    setTimeout(() => toast.remove(), 1300);
+                }
+
+                function showLevelUpToast(newLv, title) {
+                    const toast = document.createElement('div');
+                    toast.className = 'animate-badge-toast absolute left-1/2 top-12 bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500 text-white font-extrabold text-xs px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 whitespace-nowrap border-2 border-white';
+                    toast.innerHTML = `<span class="text-base">✨</span><span>Lv.${newLv} にレベルアップ！「${escapeHtml(title)}」</span>`;
+                    toastContainer.appendChild(toast);
+                    setTimeout(() => toast.remove(), 3000);
+                }
+
+                function showBadgeToast(badge) {
+                    const toast = document.createElement('div');
+                    toast.className = 'animate-badge-toast absolute left-1/2 top-24 bg-gradient-to-r from-emerald-400 to-sky-500 text-white font-extrabold text-xs px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 whitespace-nowrap border-2 border-white';
+                    toast.innerHTML = `<span class="text-base">${badge.icon}</span><span>バッジゲット！「${escapeHtml(badge.name)}」</span>`;
+                    toastContainer.appendChild(toast);
+                    setTimeout(() => toast.remove(), 3000);
+                }
+
+                // =========================================================
+                // バッジ・キャラ反応・記録追加/削除
+                // =========================================================
+                function checkBadges(triggerCustomBtn) {
+                    const lvInfo = getLevelInfo(state.totalExp);
+                    const lv = lvInfo.level;
+                    const bt = lvInfo.breakthroughs;
+                    const savings = getCurrentSavings();
+                    const newlyUnlocked = [];
+
+                    const unlock = (id) => {
+                        if (!state.badges.includes(id)) {
+                            state.badges.push(id);
+                            const def = BADGE_DEFS.find(b => b.id === id);
+                            if (def) newlyUnlocked.push(def);
+                        }
+                    };
+
+                    if (state.totalRecordCount >= 1) unlock('first');
+                    if (lv >= 10 || bt >= 1) unlock('lv10');
+                    if (lv >= 25 || bt >= 1) unlock('lv25');
+                    if (lv >= 50 || bt >= 1) unlock('lv50');
+                    if (lv >= 100 || bt >= 1) unlock('lv100');
+                    if (bt >= 1) unlock('bt1');
+                    if (bt >= 3) unlock('bt3');
+                    if (state.totalRecordCount >= 10) unlock('count10');
+                    if (triggerCustomBtn) unlock('custom_btn');
+                    if (state.goalAmount > 0 && savings >= state.goalAmount) unlock('goal_clear');
+
+                    if (newlyUnlocked.length > 0) {
+                        saveState();
+                        newlyUnlocked.forEach((b, i) => setTimeout(() => showBadgeToast(b), i * 800));
+                    }
+                }
+
+                function triggerCharReaction(addedAmount, leveledUp) {
+                    charWrapper.classList.remove('animate-char-jump');
+                    void charWrapper.offsetWidth;
+                    charWrapper.classList.add('animate-char-jump');
+
+                    const remaining = Math.max(0, state.goalAmount - getCurrentSavings());
+                    const callName = state.nickname ? `${escapeHtml(state.nickname)}、` : '';
+
+                    if (leveledUp) {
+                        charSpeech.innerHTML = state.gender === 'boy'
+                            ? `🔥 レベルアップだ！${callName}さらに強くなったぞ！`
+                            : `✨ レベルアップ！${callName}どんどんキラキラだね！`;
+                        return;
+                    }
+                    if (remaining === 0 && state.goalAmount > 0) {
+                        charSpeech.innerHTML = state.gender === 'boy'
+                            ? `🏆 クエストクリア！${callName}目標達成おめでとう！`
+                            : `🎉 やったね！${callName}夢の目標たっせいだよ！`;
+                        return;
+                    }
+                    if (addedAmount > 0) {
+                        const list = state.gender === 'boy'
+                            ? [
+                                `ナイスがまん！+${formatYen(addedAmount)} EXP ゲットだ！`,
+                                `その調子だ！目標まであと ¥${formatYen(remaining)}！`,
+                                `コツコツ積み上げるキミは本物の勇者だ！`
+                            ]
+                            : [
+                                `えらいっ！+${formatYen(addedAmount)} EXP キラキラたまったよ！`,
+                                `すてき！目標まであと ¥${formatYen(remaining)} だよ！`,
+                                `コツコツがんばるキミ、とってもステキだね！`
+                            ];
+                        charSpeech.textContent = list[Math.floor(Math.random() * list.length)];
+                    }
+                }
+
+                function openBreakthroughModal(btCount) {
+                    btModalCount.textContent = `★ ${btCount}回目のとっぱ達成！`;
+                    btModalSvg.innerHTML = state.gender === 'boy' ? buildHeroSvg(1, btCount) : buildCinderellaSvg(1, btCount);
+                    const perk = BT_PERKS.find(p => p.count === Math.min(btCount, 5)) || BT_PERKS[0];
+                    btModalPerk.textContent = `【${perk.name}】${perk.desc} Lv.1からさらに強く、かがやきながらスタートしよう！`;
+                    breakthroughModal.classList.remove('hidden');
+                }
+
+                function addRecord(icon, title, amount) {
+                    const numAmount = Math.floor(Number(amount));
+                    if (!title || !String(title).trim() || isNaN(numAmount) || numAmount <= 0) return;
+
+                    state.records.unshift({
+                        id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+                        icon: icon || '🪙',
+                        title: String(title).trim(),
+                        amount: numAmount,
+                        date: new Date().toISOString()
+                    });
+                    state.totalExp += numAmount;
+                    state.totalRecordCount += 1;
+                    saveState();
+
+                    playCoinSound();
+                    showCharinToast(numAmount);
+
+                    currentSavingsDisplay.classList.remove('animate-bump');
+                    void currentSavingsDisplay.offsetWidth;
+                    currentSavingsDisplay.classList.add('animate-bump');
+
+                    const lvInfo = getLevelInfo(state.totalExp);
+                    const { stage, title: charTitle } = getCharacterStageAndTitle(state.gender, lvInfo.level);
+
+                    const effectiveMaxStage = lvInfo.breakthroughs > 0 ? 12 : Math.max(state.maxStageReached, stage);
+                    if (effectiveMaxStage > state.maxStageReached) {
+                        state.maxStageReached = effectiveMaxStage;
+                        saveState();
+                    }
+
+                    const brokeThrough = lvInfo.breakthroughs > currentBtCache;
+                    const leveledUp = !brokeThrough && lvInfo.level > currentLevelCache;
+                    const evolved = !brokeThrough && stage > currentStageCache;
+
+                    currentLevelCache = lvInfo.level;
+                    currentBtCache = lvInfo.breakthroughs;
+                    currentStageCache = stage;
+
+                    if (brokeThrough) {
+                        playBreakthroughFanfare();
+                        launchConfetti();
+                        setTimeout(() => launchConfetti(), 600);
+                        openBreakthroughModal(lvInfo.breakthroughs);
+                    } else if (leveledUp) {
+                        playFanfareSound();
+                        if (evolved) launchConfetti();
+                        showLevelUpToast(lvInfo.level, charTitle);
+                    }
+
+                    checkBadges(false);
+                    triggerCharReaction(numAmount, leveledUp || brokeThrough);
+                    render();
+                }
+
+                function deleteRecord(id) {
+                    const target = state.records.find(r => r.id === id);
+                    if (!target) return;
+                    state.records = state.records.filter(r => r.id !== id);
+                    state.totalExp = Math.max(0, state.totalExp - Number(target.amount));
+                    state.totalRecordCount = Math.max(0, state.totalRecordCount - 1);
+                    const lvInfo = getLevelInfo(state.totalExp);
+                    currentLevelCache = lvInfo.level;
+                    currentBtCache = lvInfo.breakthroughs;
+                    currentStageCache = getCharacterStageAndTitle(state.gender, lvInfo.level).stage;
+                    saveState();
+                    render();
+                }
+
+                // =========================================================
+                // モーダル描画ヘルパー
+                // =========================================================
+                function renderGoalChips() {
+                    const key = getProfileKey(state.gender, state.grade);
+                    const chips = GOAL_CHIPS_BY_PROFILE[key] || GOAL_CHIPS_BY_PROFILE.girl_4;
+                    goalChipsEl.innerHTML = '';
+                    chips.forEach(c => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.dataset.action = 'pick-goal-chip';
+                        btn.dataset.title = c.title;
+                        btn.dataset.amount = String(c.amount);
+                        btn.className = 'text-[11px] font-bold px-2.5 py-1.5 rounded-full themed-input active:scale-95 transition-transform';
+                        btn.textContent = `${c.title} (¥${formatYen(c.amount)})`;
+                        goalChipsEl.appendChild(btn);
+                    });
+                }
+
+                function openPresetModal(presetId) {
+                    editingPresetId = presetId || null;
+                    if (editingPresetId) {
+                        const t = state.presets.find(p => p.id === editingPresetId);
+                        if (!t) return;
+                        presetModalTitle.innerHTML = '<span>✏️</span> ボタンをかえる';
+                        presetIconInput.value = t.icon;
+                        presetTitleInput.value = t.title;
+                        presetAmountInput.value = t.amount;
+                        deletePresetArea.classList.remove('hidden');
+                    } else {
+                        presetModalTitle.innerHTML = '<span>✨</span> あたらしいボタンをつくる';
+                        presetIconInput.value = '🪙';
+                        presetTitleInput.value = '';
+                        presetAmountInput.value = '';
+                        deletePresetArea.classList.add('hidden');
+                    }
+                    presetModal.classList.remove('hidden');
+                }
+
+                function movePreset(index, dir) {
+                    const target = index + dir;
+                    if (target < 0 || target >= state.presets.length) return;
+                    const tmp = state.presets[index];
+                    state.presets[index] = state.presets[target];
+                    state.presets[target] = tmp;
+                    saveState();
+                    renderPresets();
+                }
+
+                function renderBadgesModal() {
+                    badgesGrid.innerHTML = '';
+                    BADGE_DEFS.forEach(b => {
+                        const unlocked = state.badges.includes(b.id);
+                        const card = document.createElement('div');
+                        card.className = unlocked
+                            ? 'rounded-2xl p-3 border text-center themed-card'
+                            : 'rounded-2xl p-3 border text-center themed-input opacity-50 grayscale';
+                        card.innerHTML = `
+                            <div class="text-3xl mb-1">${unlocked ? b.icon : '🔒'}</div>
+                            <p class="text-xs font-extrabold themed-text-main leading-tight">${escapeHtml(b.name)}</p>
+                            <p class="text-[10px] themed-text-muted mt-1 leading-snug">${escapeHtml(b.desc)}</p>
+                        `;
+                        badgesGrid.appendChild(card);
+                    });
+                }
+
+                function renderZukanModal() {
+                    const lvInfo = getLevelInfo(state.totalExp);
+                    const maxStage = lvInfo.breakthroughs > 0
+                        ? 12
+                        : Math.max(state.maxStageReached, getCharacterStageAndTitle(state.gender, lvInfo.level).stage);
+
+                    zukanStagesGrid.innerHTML = '';
+                    STAGE_DEFS.forEach(def => {
+                        const unlocked = def.stage <= maxStage;
+                        const name = state.gender === 'boy' ? def.boy : def.girl;
+                        const lvRange = def.minLv === def.maxLv ? `Lv.${def.minLv}` : `Lv.${def.minLv}〜${def.maxLv}`;
+                        const card = document.createElement('div');
+                        card.className = unlocked
+                            ? 'rounded-2xl p-2.5 border text-center themed-card flex flex-col items-center'
+                            : 'rounded-2xl p-2.5 border text-center themed-input opacity-55 flex flex-col items-center';
+
+                        const svgHtml = unlocked
+                            ? (state.gender === 'boy' ? buildHeroSvg(def.stage, 0) : buildCinderellaSvg(def.stage, 0))
+                            : '<div class="w-full h-full flex items-center justify-center text-3xl">❓</div>';
+
+                        card.innerHTML = `
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full themed-pill font-num mb-1">${lvRange}</span>
+                            <div class="w-16 h-16 my-0.5">${svgHtml}</div>
+                            <p class="text-[11px] font-extrabold themed-text-main leading-tight mt-1">${unlocked ? escapeHtml(name) : '？？？'}</p>
+                        `;
+                        zukanStagesGrid.appendChild(card);
+                    });
+
+                    zukanBtList.innerHTML = '';
+                    BT_PERKS.forEach(p => {
+                        const unlocked = lvInfo.breakthroughs >= p.count;
+                        const row = document.createElement('div');
+                        row.className = unlocked
+                            ? 'rounded-2xl p-3 border themed-card flex items-start gap-2.5'
+                            : 'rounded-2xl p-3 border themed-input opacity-55 flex items-start gap-2.5';
+                        row.innerHTML = `
+                            <span class="text-xl shrink-0">${unlocked ? p.icon : '🔒'}</span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-extrabold themed-text-main">${escapeHtml(p.name)}</p>
+                                <p class="text-[10px] themed-text-muted mt-0.5 leading-snug">${escapeHtml(p.desc)}</p>
+                            </div>
+                        `;
+                        zukanBtList.appendChild(row);
+                    });
+                }
+
+                // =========================================================
+                // 画面描画
+                // =========================================================
+                function renderPresets() {
+                    presetGrid.innerHTML = '';
+
+                    if (isEditMode) {
+                        toggleEditPresetsBtn.innerHTML = '<span>✓</span> かんりょう';
+                        toggleEditPresetsBtn.className = 'text-xs font-extrabold px-4 py-1.5 rounded-full transition-all active:scale-95 flex items-center gap-1 themed-btn-primary';
+                        editModeBanner.classList.remove('hidden');
+                        resetPresetsArea.classList.remove('hidden');
+                    } else {
+                        toggleEditPresetsBtn.innerHTML = '<span>✏️</span> ボタンをかえる';
+                        toggleEditPresetsBtn.className = 'text-xs font-bold px-3.5 py-1.5 rounded-full transition-all active:scale-95 flex items-center gap-1 themed-card';
+                        editModeBanner.classList.add('hidden');
+                        resetPresetsArea.classList.add('hidden');
+                    }
+
+                    state.presets.forEach((preset, index) => {
+                        if (!isEditMode) {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.dataset.action = 'record-preset';
+                            btn.dataset.presetId = preset.id;
+                            btn.className = 'themed-card group active:scale-95 transition-all duration-150 p-4 flex flex-col items-center text-center';
+                            btn.innerHTML = `
+                                <span class="text-3xl mb-1.5 pointer-events-none">${escapeHtml(preset.icon)}</span>
+                                <span class="text-xs font-bold themed-text-main line-clamp-1 pointer-events-none">${escapeHtml(preset.title)}</span>
+                                <span class="mt-1.5 text-sm font-extrabold font-num px-2.5 py-0.5 rounded-full themed-pill pointer-events-none">+¥${formatYen(preset.amount)}</span>
+                            `;
+                            presetGrid.appendChild(btn);
+                        } else {
+                            const card = document.createElement('div');
+                            card.className = 'themed-card relative p-3 border-dashed flex flex-col items-center text-center';
+                            const isFirst = index === 0;
+                            const isLast = index === state.presets.length - 1;
+
+                            card.innerHTML = `
+                                <span class="absolute top-2 right-2 bg-amber-400 text-slate-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full pointer-events-none">✏️</span>
+                                <button type="button" data-action="edit-preset" data-preset-id="${escapeHtml(preset.id)}" class="w-full pt-2 pb-2 flex flex-col items-center active:scale-95 transition-transform">
+                                    <span class="text-3xl mb-1 pointer-events-none">${escapeHtml(preset.icon)}</span>
+                                    <span class="text-xs font-bold themed-text-main line-clamp-1 pointer-events-none">${escapeHtml(preset.title)}</span>
+                                    <span class="mt-1 text-xs font-extrabold font-num px-2.5 py-0.5 rounded-full themed-pill pointer-events-none">¥${formatYen(preset.amount)}</span>
+                                </button>
+                                <div class="w-full flex items-center justify-between gap-1.5 mt-1.5 pt-2 border-t border-current/10">
+                                    <button type="button" data-action="move-preset" data-index="${index}" data-dir="-1" class="flex-1 py-1.5 rounded-xl text-xs font-bold themed-input ${isFirst ? 'opacity-30 cursor-not-allowed' : 'active:scale-95'}" ${isFirst ? 'disabled' : ''}>←</button>
+                                    <button type="button" data-action="move-preset" data-index="${index}" data-dir="1" class="flex-1 py-1.5 rounded-xl text-xs font-bold themed-input ${isLast ? 'opacity-30 cursor-not-allowed' : 'active:scale-95'}" ${isLast ? 'disabled' : ''}>→</button>
+                                </div>
+                            `;
+                            presetGrid.appendChild(card);
+                        }
+                    });
+
+                    if (isEditMode) {
+                        const addCard = document.createElement('button');
+                        addCard.type = 'button';
+                        addCard.dataset.action = 'add-preset';
+                        addCard.className = 'themed-card min-h-[144px] border-dashed active:scale-95 transition-all p-4 flex flex-col items-center justify-center themed-accent-1 gap-1.5';
+                        addCard.innerHTML = `<span class="w-10 h-10 rounded-full themed-pill flex items-center justify-center text-2xl font-bold pointer-events-none">＋</span><span class="text-xs font-extrabold pointer-events-none">ボタンをつくる</span>`;
+                        presetGrid.appendChild(addCard);
+                    }
+                }
+
+                function render() {
+                    const lvInfo = getLevelInfo(state.totalExp);
+                    const { stage, title } = getCharacterStageAndTitle(state.gender, lvInfo.level);
+
+                    charSvgContainer.innerHTML = state.gender === 'boy'
+                        ? buildHeroSvg(stage, lvInfo.breakthroughs)
+                        : buildCinderellaSvg(stage, lvInfo.breakthroughs);
+                    charLevelPill.textContent = `Lv.${lvInfo.level}`;
+                    charTitleText.textContent = title;
+
+                    if (lvInfo.breakthroughs > 0) {
+                        breakthroughBadge.innerHTML = `✨ とっぱ：<span class="font-num">★${lvInfo.breakthroughs}回</span>`;
+                        breakthroughBadge.className = 'inline-flex items-center gap-0.5 text-[10px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-white shadow-sm';
+                    } else {
+                        breakthroughBadge.textContent = '✨ Lv.100で じょうげんとっぱ！';
+                        breakthroughBadge.className = 'inline-flex items-center gap-0.5 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-500 border border-amber-400/40';
+                    }
+
+                    if (lvInfo.level === MAX_LEVEL) {
+                        expNextLabel.innerHTML = `上限突破まで あと <span class="font-num font-extrabold themed-accent-1">${formatYen(lvInfo.expToNext)}</span> EXP`;
+                    } else {
+                        expNextLabel.innerHTML = `つぎのLvまで あと <span class="font-num font-extrabold themed-accent-1">${formatYen(lvInfo.expToNext)}</span> EXP`;
+                    }
+                    totalExpDisplay.textContent = formatYen(state.totalExp);
+                    expProgressBar.style.width = `${lvInfo.percent}%`;
+                    badgeCountText.textContent = `${state.badges.length}/${BADGE_DEFS.length}`;
+
+                    const savings = getCurrentSavings();
+                    const goal = state.goalAmount;
+                    const rawPercent = goal > 0 ? Math.floor((savings / goal) * 100) : 0;
+                    const barPercent = Math.min(100, goal > 0 ? (savings / goal) * 100 : 0);
+                    const remaining = Math.max(0, goal - savings);
+                    const isAchieved = savings >= goal && goal > 0;
+
+                    goalTitleDisplay.textContent = state.goalTitle;
+                    goalAmountDisplay.textContent = formatYen(goal);
+                    currentSavingsDisplay.textContent = formatYen(savings);
+                    progressPercentDisplay.textContent = `${rawPercent}%`;
+                    goalProgressBar.style.width = `${barPercent}%`;
+                    countBadge.textContent = `${state.records.length}回がまん`;
+
+                    if (isAchieved) {
+                        remainingText.textContent = 'もくひょうクリア！✨';
+                        congratsBanner.classList.remove('hidden');
+                        if (!wasGoalAchieved) {
+                            launchConfetti();
+                            playFanfareSound();
+                        }
+                    } else {
+                        remainingText.textContent = `あと ¥${formatYen(remaining)}！`;
+                        congratsBanner.classList.add('hidden');
+                    }
+                    wasGoalAchieved = isAchieved;
+
+                    renderPresets();
+
+                    historyList.innerHTML = '';
+                    if (state.records.length === 0) {
+                        emptyHistory.classList.remove('hidden');
+                    } else {
+                        emptyHistory.classList.add('hidden');
+                        state.records.forEach(item => {
+                            const row = document.createElement('div');
+                            row.className = 'themed-card p-3.5 flex items-center justify-between gap-3';
+                            row.innerHTML = `
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-10 h-10 rounded-2xl themed-input flex items-center justify-center text-xl shrink-0">
+                                        ${escapeHtml(item.icon)}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-bold themed-text-main truncate">${escapeHtml(item.title)}</p>
+                                        <p class="text-[11px] themed-text-muted font-num">${formatDate(item.date)}</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span class="text-sm font-extrabold themed-accent-1 font-num">+¥${formatYen(item.amount)}</span>
+                                    <button type="button" data-action="delete-record" data-record-id="${escapeHtml(item.id)}" aria-label="けす"
+                                        class="w-8 h-8 rounded-xl themed-text-muted hover:text-rose-500 flex items-center justify-center">✕</button>
+                                </div>
+                            `;
+                            historyList.appendChild(row);
+                        });
+                    }
+                }
+
+                // =========================================================
+                // 統一イベント委譲（すべてのボタンクリックを確実に処理）
+                // =========================================================
+                document.addEventListener('click', (e) => {
+                    // モーダル背景クリックで閉じる
+                    if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-modal-backdrop')) {
+                        closeAllModals();
+                        return;
+                    }
+
+                    const target = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+                    if (!target) return;
+
+                    const action = target.getAttribute('data-action');
+                    switch (action) {
+                        case 'ob-gender':
+                            playTapSound();
+                            obSelectedGender = target.getAttribute('data-value');
+                            obError.classList.add('hidden');
+                            updateOnboardingUI();
+                            break;
+
+                        case 'ob-grade':
+                            playTapSound();
+                            obSelectedGrade = Number(target.getAttribute('data-grade'));
+                            obError.classList.add('hidden');
+                            updateOnboardingUI();
+                            break;
+
+                        case 'ob-start': {
+                            if (!obSelectedGender || !obSelectedGrade) {
+                                obError.classList.remove('hidden');
+                                return;
+                            }
+                            const key = getProfileKey(obSelectedGender, obSelectedGrade);
+                            const firstGoal = GOAL_CHIPS_BY_PROFILE[key][0];
+                            state.profileSet = true;
+                            state.gender = obSelectedGender;
+                            state.grade = obSelectedGrade;
+                            state.nickname = obNickname.value.trim();
+                            state.presets = cloneList(PRESETS_BY_PROFILE[key]);
+                            state.goalTitle = firstGoal.title;
+                            state.goalAmount = firstGoal.amount;
+                            saveState();
+
+                            playFanfareSound();
+                            onboardingScreen.classList.add('hidden');
+                            applyThemeAndHeader();
+                            render();
+                            break;
+                        }
+
+                        case 'toggle-ruby':
+                            state.rubyEnabled = !state.rubyEnabled;
+                            saveState();
+                            applyThemeAndHeader();
+                            break;
+
+                        case 'toggle-sound':
+                            state.soundEnabled = !state.soundEnabled;
+                            saveState();
+                            applyThemeAndHeader();
+                            if (state.soundEnabled) playCoinSound();
+                            break;
+
+                        case 'open-settings': {
+                            playTapSound();
+                            const gRadio = settingsForm.querySelector(`input[name="set-gender"][value="${state.gender}"]`);
+                            const grRadio = settingsForm.querySelector(`input[name="set-grade"][value="${state.grade}"]`);
+                            if (gRadio) gRadio.checked = true;
+                            if (grRadio) grRadio.checked = true;
+                            setNicknameInput.value = state.nickname;
+                            setReplacePresets.checked = false;
+                            settingsModal.classList.remove('hidden');
+                            break;
+                        }
+
+                        case 'open-zukan':
+                            playTapSound();
+                            renderZukanModal();
+                            zukanModal.classList.remove('hidden');
+                            break;
+
+                        case 'open-badges':
+                            playTapSound();
+                            renderBadgesModal();
+                            badgesModal.classList.remove('hidden');
+                            break;
+
+                        case 'open-goal':
+                            playTapSound();
+                            renderGoalChips();
+                            goalTitleInput.value = state.goalTitle;
+                            goalAmountInput.value = state.goalAmount;
+                            goalModal.classList.remove('hidden');
+                            break;
+
+                        case 'pick-goal-chip':
+                            playTapSound();
+                            goalTitleInput.value = target.dataset.title || '';
+                            goalAmountInput.value = target.dataset.amount || '';
+                            break;
+
+                        case 'next-goal':
+                            playTapSound();
+                            state.records = [];
+                            wasGoalAchieved = false;
+                            saveState();
+                            renderGoalChips();
+                            goalTitleInput.value = '';
+                            goalAmountInput.value = state.goalAmount;
+                            goalModal.classList.remove('hidden');
+                            render();
+                            break;
+
+                        case 'toggle-edit-presets':
+                            playTapSound();
+                            isEditMode = !isEditMode;
+                            renderPresets();
+                            break;
+
+                        case 'record-preset': {
+                            const pid = target.dataset.presetId;
+                            const p = state.presets.find(item => item.id === pid);
+                            if (p) addRecord(p.icon, p.title, p.amount);
+                            break;
+                        }
+
+                        case 'edit-preset':
+                            playTapSound();
+                            openPresetModal(target.dataset.presetId);
+                            break;
+
+                        case 'add-preset':
+                            playTapSound();
+                            openPresetModal(null);
+                            break;
+
+                        case 'move-preset': {
+                            const idx = Number(target.dataset.index);
+                            const dir = Number(target.dataset.dir);
+                            playTapSound();
+                            movePreset(idx, dir);
+                            break;
+                        }
+
+                        case 'delete-preset':
+                            if (editingPresetId) {
+                                state.presets = state.presets.filter(p => p.id !== editingPresetId);
+                                saveState();
+                                presetModal.classList.add('hidden');
+                                renderPresets();
+                            }
+                            break;
+
+                        case 'pick-emoji':
+                            presetIconInput.value = target.dataset.emoji || '🪙';
+                            break;
+
+                        case 'open-reset-presets':
+                            playTapSound();
+                            resetPresetsModal.classList.remove('hidden');
+                            break;
+
+                        case 'confirm-reset-presets':
+                            state.presets = cloneList(PRESETS_BY_PROFILE[getProfileKey(state.gender, state.grade)]);
+                            saveState();
+                            resetPresetsModal.classList.add('hidden');
+                            renderPresets();
+                            break;
+
+                        case 'delete-record':
+                            deleteRecord(target.dataset.recordId);
+                            break;
+
+                        case 'open-parent':
+                            playTapSound();
+                            parentModal.classList.remove('hidden');
+                            break;
+
+                        case 'open-full-reset':
+                            fullResetStep = 1;
+                            fullResetTitle.textContent = 'ほんとうにぜんぶけす？';
+                            fullResetDesc.innerHTML = 'キャラクターのLv・EXP・<ruby>貯金<rt>ちょきん</rt></ruby><ruby>履歴<rt>りれき</rt></ruby>・バッジがすべてきえて、さいしょのコースえらびにもどります。';
+                            confirmFullResetBtn.textContent = 'つぎへ';
+                            fullResetModal.classList.remove('hidden');
+                            break;
+
+                        case 'confirm-full-reset':
+                            if (fullResetStep === 1) {
+                                fullResetStep = 2;
+                                fullResetTitle.textContent = 'さいごのかくにん！';
+                                fullResetDesc.textContent = 'もどすことはできません。ほんとうに最初からやり直しますか？';
+                                confirmFullResetBtn.textContent = 'すべて初期化';
+                            } else {
+                                safeStorage.removeItem(STORAGE_KEY);
+                                state = createDefaultState();
+                                currentLevelCache = 1;
+                                currentBtCache = 0;
+                                currentStageCache = 1;
+                                wasGoalAchieved = false;
+                                closeAllModals();
+                                obSelectedGender = null;
+                                obSelectedGrade = null;
+                                obNickname.value = '';
+                                updateOnboardingUI();
+                                onboardingScreen.classList.remove('hidden');
+                            }
+                            break;
+
+                        case 'close-modals':
+                            closeAllModals();
+                            break;
+                    }
+                });
+
+                // =========================================================
+                // フォーム送信イベント
+                // =========================================================
+                settingsForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const checkedGender = settingsForm.querySelector('input[name="set-gender"]:checked');
+                    const checkedGrade = settingsForm.querySelector('input[name="set-grade"]:checked');
+                    const newGender = checkedGender ? checkedGender.value : state.gender;
+                    const newGrade = checkedGrade ? Number(checkedGrade.value) : state.grade;
+
+                    state.gender = newGender;
+                    state.grade = newGrade;
+                    state.nickname = setNicknameInput.value.trim();
+
+                    if (setReplacePresets.checked) {
+                        state.presets = cloneList(PRESETS_BY_PROFILE[getProfileKey(newGender, newGrade)]);
+                    }
+                    saveState();
+                    settingsModal.classList.add('hidden');
+                    applyThemeAndHeader();
+                    render();
+                    playCoinSound();
+                });
+
+                goalForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const t = goalTitleInput.value.trim();
+                    const a = Math.floor(Number(goalAmountInput.value));
+                    if (t && a > 0) {
+                        state.goalTitle = t;
+                        state.goalAmount = a;
+                        saveState();
+                        goalModal.classList.add('hidden');
+                        checkBadges(false);
+                        render();
+                    }
+                });
+
+                presetForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const icon = presetIconInput.value.trim() || '🪙';
+                    const title = presetTitleInput.value.trim();
+                    const amount = Math.floor(Number(presetAmountInput.value));
+                    if (!title || isNaN(amount) || amount <= 0) return;
+
+                    if (editingPresetId) {
+                        state.presets = state.presets.map(p => p.id === editingPresetId ? { ...p, icon, title, amount } : p);
+                    } else {
+                        state.presets.push({ id: 'p_' + Date.now(), icon, title, amount });
+                    }
+                    saveState();
+                    presetModal.classList.add('hidden');
+                    checkBadges(true);
+                    render();
+                });
+
+                customForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    addRecord('🪙', customTitleInput.value, customAmountInput.value);
+                    customTitleInput.value = '';
+                    customAmountInput.value = '';
+                    customTitleInput.blur();
+                    customAmountInput.blur();
+                });
+
+                // 絵文字パレット生成
+                EMOJI_PALETTE.forEach(emoji => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.dataset.action = 'pick-emoji';
+                    btn.dataset.emoji = emoji;
+                    btn.textContent = emoji;
+                    btn.className = 'h-9 rounded-xl text-xl hover:opacity-80 active:scale-90 transition-all flex items-center justify-center';
+                    emojiPaletteEl.appendChild(btn);
+                });
+
+                // 初回描画
+                applyThemeAndHeader();
+                render();
+                if (!state.profileSet) {
+                    onboardingScreen.classList.remove('hidden');
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
